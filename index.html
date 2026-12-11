@@ -1,0 +1,1079 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#0f1226">
+<title>معبّر — تعبير الرؤى</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0f1226; --bg2:#161a35; --card:#1c2142; --card2:#232950; --line:#2f3666;
+  --text:#ecebf5; --muted:#a6a8c7; --gold:#e5c07b; --gold2:#c99a45; --teal:#6fd3c4;
+  --red:#f08a8a; --green:#8fd694; --radius:16px;
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0;background:var(--bg);color:var(--text);font-family:'Tajawal',system-ui,sans-serif;font-size:16px;line-height:1.75}
+body{background:radial-gradient(1200px 600px at 80% -10%,#2a2f63 0%,transparent 60%),radial-gradient(800px 500px at -10% 10%,#1e3a4a 0%,transparent 55%),var(--bg);min-height:100vh}
+.stars{position:fixed;inset:0;pointer-events:none;background-image:radial-gradient(1px 1px at 20% 30%,#fff8 50%,transparent 51%),radial-gradient(1px 1px at 70% 15%,#fff6 50%,transparent 51%),radial-gradient(1.5px 1.5px at 40% 70%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 85% 60%,#fff7 50%,transparent 51%),radial-gradient(1px 1px at 10% 85%,#fff5 50%,transparent 51%),radial-gradient(1px 1px at 55% 45%,#fff4 50%,transparent 51%);opacity:.7}
+.wrap{max-width:760px;margin:0 auto;padding:16px 16px 120px;position:relative}
+header{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 16px}
+.brand{display:flex;align-items:center;gap:10px}
+.brand h1{margin:0;font-family:'Amiri',serif;font-size:30px;color:var(--gold);font-weight:700;letter-spacing:.5px}
+.brand small{display:block;color:var(--muted);font-size:13px;margin-top:-6px}
+.moon{width:38px;height:38px;border-radius:50%;box-shadow:inset -10px 4px 0 0 var(--gold);transform:rotate(-20deg)}
+nav{display:flex;gap:6px;background:var(--bg2);border:1px solid var(--line);border-radius:999px;padding:4px}
+nav button{white-space:nowrap;background:none;border:0;color:var(--muted);font:inherit;font-size:14px;padding:6px 12px;border-radius:999px;cursor:pointer}
+nav button.on{background:var(--card2);color:var(--gold)}
+.card{background:linear-gradient(180deg,var(--card),var(--bg2));border:1px solid var(--line);border-radius:var(--radius);padding:18px;margin:14px 0;box-shadow:0 10px 30px #0004}
+.card h2{margin:0 0 10px;font-size:19px;color:var(--gold)}
+.card h3{margin:16px 0 6px;font-size:16px;color:var(--teal)}
+label{display:block;font-size:14px;color:var(--muted);margin:10px 0 4px}
+input,select,textarea{width:100%;background:#0f1330;border:1px solid var(--line);color:var(--text);border-radius:12px;padding:11px 12px;font:inherit;font-size:16px;outline:none}
+input:focus,select:focus,textarea:focus{border-color:var(--gold2)}
+textarea{min-height:150px;resize:vertical;line-height:1.8}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:0 12px}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:linear-gradient(180deg,var(--gold),var(--gold2));color:#1b1630;border:0;border-radius:12px;padding:12px 18px;font:inherit;font-weight:800;font-size:16px;cursor:pointer;width:100%;margin-top:14px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--text);font-weight:600}
+.btn.small{width:auto;padding:8px 14px;font-size:14px;margin-top:8px}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.row .btn{flex:1}
+.muted{color:var(--muted);font-size:14px}
+.note{background:#e5c07b14;border:1px solid #e5c07b40;border-radius:12px;padding:10px 12px;font-size:14px;color:#f1dcae}
+.err{background:#f08a8a1a;border:1px solid #f08a8a66;color:#ffd0d0;border-radius:12px;padding:10px 12px;font-size:14px;margin:12px 0;white-space:pre-wrap}
+.dream{font-family:'Amiri',serif;font-size:18px;line-height:2;white-space:pre-wrap}
+.chip{display:inline-block;background:var(--card2);border:1px solid var(--line);border-radius:999px;padding:2px 10px;font-size:13px;color:var(--muted);margin:2px}
+.q{border-top:1px dashed var(--line);padding-top:12px;margin-top:12px}
+.q:first-of-type{border-top:0;margin-top:4px;padding-top:4px}
+.q .qt{font-weight:700;margin-bottom:6px}
+.opts{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:6px}
+.opt{background:#0f1330;border:1px solid var(--line);color:var(--text);border-radius:999px;padding:6px 14px;font:inherit;font-size:14px;cursor:pointer}
+.opt.on{background:var(--gold);color:#1b1630;border-color:var(--gold);font-weight:700}
+.q input{margin-top:2px}
+.answered .qa{color:var(--teal);font-size:15px}
+.interp .verse{font-family:'Amiri',serif;font-size:21px;line-height:2;color:var(--gold);text-align:center;background:#0f1330;border-radius:12px;padding:12px;margin:8px 0}
+.alt{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;background:#0f133080}
+.alt .t{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:800}
+.lk{font-size:12px;padding:2px 10px;border-radius:999px;font-weight:700;white-space:nowrap}
+.lk.hi{background:#8fd69422;color:var(--green);border:1px solid #8fd69466}
+.lk.mid{background:#e5c07b22;color:var(--gold);border:1px solid #e5c07b66}
+.lk.lo{background:#a6a8c722;color:var(--muted);border:1px solid #a6a8c766}
+table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px}
+th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:right;vertical-align:top}
+th{color:var(--muted);font-weight:600}
+details{margin-top:12px;border:1px solid var(--line);border-radius:12px;padding:8px 12px;background:#0f133080}
+summary{cursor:pointer;color:var(--muted);font-size:14px}
+details pre{white-space:pre-wrap;font-family:inherit;font-size:13px;color:var(--muted);margin:8px 0 0}
+.loading{display:flex;align-items:center;gap:12px;color:var(--muted)}
+.dots span{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--gold);margin:0 2px;animation:b 1.2s infinite}
+.dots span:nth-child(2){animation-delay:.2s}.dots span:nth-child(3){animation-delay:.4s}
+@keyframes b{0%,80%,100%{opacity:.2;transform:translateY(0)}40%{opacity:1;transform:translateY(-4px)}}
+.hist-item{display:flex;justify-content:space-between;gap:10px;align-items:center;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.hist-item:last-child{border-bottom:0}
+.hist-item .d{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:70%}
+.hidden{display:none!important}
+.switch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
+.switch input{width:auto;transform:scale(1.3)}
+footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+</style>
+
+<style>
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+@media(max-width:560px){.modes{grid-template-columns:1fr}}
+.mode{border:1px solid var(--line);border-radius:14px;padding:14px;background:#0f1330;cursor:pointer;text-align:right;color:var(--text);font:inherit}
+.mode.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold) inset;background:#e5c07b10}
+.mode b{display:block;font-size:16px;color:var(--gold)}
+.mode span{display:block;font-size:13px;color:var(--muted);line-height:1.6;margin-top:4px}
+.mode .price{display:inline-block;margin-top:6px;font-size:12px;border:1px solid var(--line);border-radius:999px;padding:1px 10px;color:var(--teal)}
+.bal{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;font-size:14px;color:var(--muted)}
+.bal b{color:var(--teal)}
+.modal{position:fixed;inset:0;background:#000a;display:flex;align-items:flex-end;justify-content:center;z-index:50;padding:12px}
+.modal .card{width:100%;max-width:560px;max-height:92vh;overflow:auto;margin:0}
+.pk{display:flex;justify-content:space-between;align-items:center;border:1px solid var(--line);border-radius:12px;padding:12px;margin:8px 0;cursor:pointer;background:#0f1330}
+.pk.on{border-color:var(--gold)}
+.mysr-form{background:#fff;border-radius:12px;padding:10px;margin-top:10px;color:#111}
+.ev{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0;background:#0f133080}
+.ev .k{font-weight:800;color:var(--gold)}
+.ev .s{font-size:12px;color:var(--muted)}
+.key1{background:#6fd3c41f;border:1px solid #6fd3c466;color:var(--teal);border-radius:999px;font-size:12px;padding:1px 8px;margin-inline-start:6px}
+.vs{font-family:'Amiri',serif;font-size:18px;line-height:1.9;margin:6px 0}
+.vs small{font-family:Tajawal;color:var(--muted);font-size:12px}
+a{color:var(--teal)}
+.code{font-family:monospace;font-size:20px;letter-spacing:2px;color:var(--gold);background:#0f1330;border:1px dashed var(--gold2);border-radius:10px;padding:8px 12px;display:inline-block}
+</style>
+</head>
+<body>
+<div class="stars"></div>
+<div class="wrap">
+  <header>
+    <div class="brand"><div class="moon"></div><div><h1>معبّر</h1><small>تعبير الرؤى بمنهج المثل المضروب</small></div></div>
+    <nav>
+      <button data-tab="new" class="on">رؤيا جديدة</button>
+      <button data-tab="hist">السجل</button>
+      <button data-tab="set">الإعدادات</button>
+    </nav>
+  </header>
+
+  <section id="tab-new">
+    <div id="banner"></div>
+    <div id="intake" class="card">
+      <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px">
+        <label style="display:flex;align-items:center;gap:8px;margin:0;color:var(--text)"><input type="checkbox" id="f_private" style="width:auto;transform:scale(1.2)"> لا تحفظ هذه الرؤيا في السجل</label>
+        <button class="btn ghost small" id="wipeTop" style="margin-top:0">مسح السجل</button>
+      </div>
+      <div id="wipeMsg"></div>
+      <h2>بيانات الرائي</h2>
+      <p class="muted" style="margin:0">كلما كانت البيانات أدق كان التعبير أقرب.</p>
+      <div class="grid">
+        <div><label>الاسم (اختياري)</label><input id="f_name" placeholder="الاسم أو الكنية"></div>
+        <div><label>الجنس</label><select id="f_gender"><option value="">—</option><option>ذكر</option><option>أنثى</option></select></div>
+        <div><label>العمر</label><input id="f_age" inputmode="numeric" placeholder="مثال: 32"></div>
+        <div><label>الحالة الاجتماعية</label><select id="f_marital"><option value="">—</option><option>أعزب/عزباء</option><option>متزوج/متزوجة</option><option>مخطوب/مخطوبة</option><option>مطلق/مطلقة</option><option>أرمل/أرملة</option></select></div>
+        <div><label>الأبناء</label><input id="f_kids" placeholder="مثال: ولدان وبنت / حامل"></div>
+        <div><label>المهنة أو الدراسة</label><input id="f_job" placeholder="مثال: معلّمة، تاجر، طالب طب"></div>
+        <div><label>البلد ومكان الإقامة</label><input id="f_country" placeholder="مثال: سوداني مقيم في الرياض"></div>
+        <div><label>الحالة الدينية (تقريبية)</label><select id="f_religion"><option value="">—</option><option>محافظ على الصلاة</option><option>متوسط</option><option>مقصّر</option></select></div>
+      </div>
+      <label>الحالة الصحية والنفسية</label><input id="f_health" placeholder="مرض، ألم، قلق، حمل… أو لا شيء">
+      <label>ما الذي يشغلك هذه الأيام؟</label><input id="f_concern" placeholder="سفر، زواج، عمل، نزاع، دراسة…">
+      <div class="grid">
+        <div><label>تاريخ الرؤيا</label><input id="f_date" type="date"></div>
+        <div><label>وقت الرؤيا</label><select id="f_time"><option value="">—</option><option>آخر الليل / قرب الفجر</option><option>أول الليل</option><option>منتصف الليل</option><option>بعد الفجر</option><option>قيلولة النهار</option><option>لا أذكر</option></select></div>
+      </div>
+      <h2 style="margin-top:20px">نص الرؤيا</h2>
+      <p class="muted" style="margin:0">اكتبها بألفاظك كما رأيتها: الأشخاص، الألوان، الأعداد، الأماكن، الكلام، وما شعرت به.</p>
+      <textarea id="f_dream" placeholder="رأيت أنني…"></textarea>
+      <label>ملاحظات إضافية (اختياري)</label><input id="f_extra" placeholder="هل تكررت؟ هل استيقظت فزعاً؟ هل كنت تفكر في الأمر قبل النوم؟">
+
+      <h2 style="margin-top:20px">طريقة التحليل</h2>
+      <div class="modes" id="modes"></div>
+      <div id="balBox"></div>
+      <div id="startErr"></div>
+      <button class="btn" id="startBtn">ابدأ التحليل</button>
+    </div>
+    <div id="session" class="hidden"></div>
+  </section>
+
+  <section id="tab-hist" class="hidden"><div class="card"><h2>السجل</h2><div id="histList"></div></div></section>
+
+  <section id="tab-set" class="hidden">
+    <div class="card">
+      <h2>رصيد التعبير بالذكاء الاصطناعي</h2>
+      <p class="muted" style="margin-top:0">عند الشراء تحصل على كود رصيد. احفظه لتستعمله من أي جهاز.</p>
+      <label>كود الرصيد</label>
+      <input id="s_code" placeholder="مثال: ABCD-EFGH" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px">
+      <div class="row"><button class="btn ghost" id="checkCode">تحقق من الرصيد</button><button class="btn" id="buyBtn2">شراء رصيد</button></div>
+      <div id="codeMsg"></div>
+    </div>
+    <div class="card">
+      <h2>إعدادات</h2>
+      <div class="switch"><span>إظهار التحليل الداخلي (وضع المعبّر)</span><input type="checkbox" id="s_debug"></div>
+      <label>أقصى عدد لجولات الأسئلة (الذكاء الاصطناعي)</label>
+      <select id="s_rounds"><option>4</option><option selected>6</option><option>8</option></select>
+      <details><summary>متقدم: مفتاح Anthropic خاص (للمطوّر)</summary>
+        <label>مفتاح Anthropic API</label><input id="s_key" type="password" placeholder="sk-ant-..." autocomplete="off">
+        <label>النموذج</label>
+        <select id="s_model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-opus-5-5">Claude Opus 5.5</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option></select>
+        <p class="muted">إذا أدخلت مفتاحاً يظهر خيار «مفتاحي الخاص» في طرق التحليل. لا تضعه في الكود المنشور.</p>
+        <label>مفتاح Gemini (مجاني من aistudio.google.com)</label><input id="s_gkey" type="password" placeholder="AQ... أو AIza..." autocomplete="off">
+        <label>نموذج Gemini</label><input id="s_gmodel" placeholder="gemini-flash-latest">
+      </details>
+      <button class="btn" id="saveSet">حفظ</button>
+      <div id="setMsg"></div>
+    </div>
+    <div class="card">
+      <h2>عن التطبيق</h2>
+      <p class="muted">المنهج: الفرز، ثم الرمز الرئيسي، ثم المثل المضروب في القرآن، ثم المفاتيح وسياق السورة، ثم مطابقة الرموز لحال الرائي، ثم الأسئلة، ثم الأعداد والوقت، ثم شرط التماسك. ومعه قاموس الأعداد وأصول «البدر المنير» للشهاب العابر. نص القرآن برسم مصحف المدينة (مجمع الملك فهد)، والتفسير من التفسير الميسر.</p>
+      <p class="muted" id="qStatus"></p>
+      <label>ملف نص القرآن (اختياري)</label>
+      <input type="file" id="qFile" accept=".txt,.json">
+      <p class="muted">إذا لم يُحمَّل المصحف تلقائياً، ارفع ملف «quran-uthmani.txt» من tanzil.net (صيغة: رقم السورة|رقم الآية|النص) فيُحفظ في هذا الجهاز.</p>
+      <button class="btn ghost small" id="clearAll">مسح كل السجل والبيانات</button>
+    </div>
+  </section>
+  <footer>التعبير ظن، وليس فتوى ولا تشخيصاً طبياً.</footer>
+</div>
+<div id="modalRoot"></div>
+
+<script type="text/plain" id="kb-method"></script>
+<script type="text/plain" id="kb-numbers"></script>
+
+<script>
+{
+// ===================== إعداد المالك =====================
+// بعد نشر الـ Worker ضع رابطه هنا، مثل: 'https://muabbir.username.workers.dev'
+const WORKER_URL='https://muabbir-pay.dralkhateeb6.workers.dev';
+const ONLY_CLAUDE=false;
+const ONLY_PAID=true;
+// مفتاح Gemini المجاني من aistudio.google.com — قيّده بموقعك (انظر README)
+const GEMINI_KEY='';
+const GEMINI_MODEL='gemini-flash-latest';
+// =======================================================
+
+// ---- Quran library (shared by page) ----
+const QURAN_SOURCES=[
+  'https://cdn.jsdelivr.net/npm/quran-json@3.1.2/dist/quran.json',
+  'https://unpkg.com/quran-json@3.1.2/dist/quran.json'
+];
+const SURAH_NAMES=["الفاتحة", "البقرة", "آل عمران", "النساء", "المائدة", "الأنعام", "الأعراف", "الأنفال", "التوبة", "يونس", "هود", "يوسف", "الرعد", "إبراهيم", "الحجر", "النحل", "الإسراء", "الكهف", "مريم", "طه", "الأنبياء", "الحج", "المؤمنون", "النور", "الفرقان", "الشعراء", "النمل", "القصص", "العنكبوت", "الروم", "لقمان", "السجدة", "الأحزاب", "سبأ", "فاطر", "يس", "الصافات", "ص", "الزمر", "غافر", "فصلت", "الشورى", "الزخرف", "الدخان", "الجاثية", "الأحقاف", "محمد", "الفتح", "الحجرات", "ق", "الذاريات", "الطور", "النجم", "القمر", "الرحمن", "الواقعة", "الحديد", "المجادلة", "الحشر", "الممتحنة", "الصف", "الجمعة", "المنافقون", "التغابن", "الطلاق", "التحريم", "الملك", "القلم", "الحاقة", "المعارج", "نوح", "الجن", "المزمل", "المدثر", "القيامة", "الإنسان", "المرسلات", "النبأ", "النازعات", "عبس", "التكوير", "الانفطار", "المطففين", "الانشقاق", "البروج", "الطارق", "الأعلى", "الغاشية", "الفجر", "البلد", "الشمس", "الليل", "الضحى", "الشرح", "التين", "العلق", "القدر", "البينة", "الزلزلة", "العاديات", "القارعة", "التكاثر", "العصر", "الهمزة", "الفيل", "قريش", "الماعون", "الكوثر", "الكافرون", "النصر", "المسد", "الإخلاص", "الفلق", "الناس"];
+const Q={ready:false,loading:null,surahs:[],verses:[],error:null};
+const AR_MARKS=/[ؐ-ًؚ-ٟۖ-ۭـࣰ-ࣿ]/g;
+function arNorm(s,dagger){
+  s=String(s||'');
+  s=s.replace(/ٰ/g,dagger?'ا':'');
+  return s.replace(AR_MARKS,'').replace(/[ٱأإآ]/g,'ا').replace(/ى/g,'ي').replace(/ة/g,'ه')
+    .replace(/ؤ/g,'و').replace(/ئ/g,'ي').replace(/ء/g,'').replace(/[^ء-ي\s]/g,' ').replace(/\s+/g,' ').trim();
+}
+const PREFIXES=['وال','فال','بال','كال','لل','ال','و','ف','ب','ك','ل','س'];
+function stems(tok){
+  const out=new Set([tok]);
+  for(const p of PREFIXES){if(tok.startsWith(p)&&tok.length-p.length>=2){const r=tok.slice(p.length);out.add(r);if(p.length===1&&r.startsWith('ال')&&r.length>4)out.add(r.slice(2))}}
+  return out;
+}
+function quranIndex(data){
+  const arr=Array.isArray(data)?data:(data.chapters||data.surahs||data.data||[]);
+  Q.surahs=[];Q.verses=[];
+  arr.forEach((c,ci)=>{
+    const sn=c.id||c.number||ci+1;
+    Q.surahs[sn]={n:sn,name:SURAH_NAMES[sn-1]||c.name||'',type:c.type||'',count:(c.verses||c.ayahs||[]).length};
+    (c.verses||c.ayahs||[]).forEach((v,vi)=>{
+      const text=v.text||v.text_uthmani||'';
+      const a=v.numberInSurah||vi+1;
+      const n1=arNorm(text,true),n2=arNorm(text,false);
+      const toks=[...new Set((n1+' '+n2).split(' '))];
+      Q.verses.push({s:sn,a,text,n1,n2,toks});
+    });
+  });
+  Q.ready=Q.verses.length>6000;
+  return Q.ready;
+}
+function quranFromText(txt){
+  txt=String(txt||'').trim();
+  if(txt.startsWith('[')||txt.startsWith('{')){try{return quranIndex(JSON.parse(txt))}catch(e){return false}}
+  const sur={};
+  txt.split(/\r?\n/).forEach(l=>{const m=l.match(/^(\d+)\|(\d+)\|(.+)$/);if(m){(sur[+m[1]]=sur[+m[1]]||[]).push({a:+m[2],text:m[3]})}});
+  const arr=Object.keys(sur).map(Number).sort((a,b)=>a-b).map(n=>({id:n,name:SURAH_NAMES[n-1]||('سورة '+n),verses:sur[n].sort((x,y)=>x.a-y.a).map(v=>({text:v.text}))}));
+  return quranIndex(arr);
+}
+async function quranLoad(){
+  if(Q.ready)return true;
+  if(Q.loading)return Q.loading;
+  Q.loading=(async()=>{
+    try{const t=localStorage.getItem('muabbir_quran_txt');if(t&&quranFromText(t))return true}catch(e){}
+    for(const u of QURAN_SOURCES){
+      try{const r=await fetch(u);if(r.ok){if(quranIndex(await r.json()))return true}}catch(e){}
+    }
+    try{const m=await import(QURAN_SOURCES[0]+'/+esm');if(quranIndex(m.default||m))return true}catch(e){}
+    Q.error='تعذر تحميل نص المصحف';return false;
+  })();
+  return Q.loading;
+}
+function surahName(n){return (Q.surahs[n]&&Q.surahs[n].name)||('سورة '+n)}
+// search one word. returns exact-form count, containing count, verses
+function quranSearch(word,limit=12){
+  if(!Q.ready)return {error:'نص المصحف غير محمّل'};
+  const q=arNorm(word,false).replace(/\s+/g,'');
+  if(q.length<2)return {error:'اللفظ قصير'};
+  const qForms=new Set([q]);if(q.startsWith('ال')&&q.length>4)qForms.add(q.slice(2));
+  let exact=0,contain=0;const hits=[];
+  for(const v of Q.verses){
+    let e=0;
+    for(const t of v.toks){for(const st of stems(t)){if(qForms.has(st)){e++;break}}}
+    const c=(v.n1.includes(q)||v.n2.includes(q));
+    if(e||c){
+      exact+=e;if(c)contain++;
+      hits.push({surah:surahName(v.s),s:v.s,a:v.a,text:v.text,exact:e>0});
+    }
+  }
+  hits.sort((x,y)=>(y.exact-x.exact));
+  const exactVerses=hits.filter(h=>h.exact).length;
+  return {word,normalized:q,exact_form_occurrences:exact,verses_with_exact_form:exactVerses,verses_containing_letters:contain,
+    note:'exact = اللفظ نفسه مع السوابق (و، ف، ب، ك، ل، ال). containing = الآيات التي تحتوي هذه الحروف داخل أي كلمة (قد تشمل مشتقات وكلمات أخرى).',
+    results:hits.slice(0,limit).map(h=>({ref:h.surah+' '+h.a,s:h.s,a:h.a,text:h.text,exact:h.exact}))};
+}
+function quranVerse(s,a,to){
+  if(!Q.ready)return {error:'نص المصحف غير محمّل'};
+  s=+s;a=+a;to=+(to||a);if(to<a)to=a;if(to-a>15)to=a+15;
+  const vs=Q.verses.filter(v=>v.s===s&&v.a>=a&&v.a<=to);
+  if(!vs.length)return {error:'لا توجد آية بهذا الرقم'};
+  return {surah:surahName(s),surah_number:s,surah_type:(Q.surahs[s]||{}).type||'',verses:vs.map(v=>({a:v.a,text:v.text}))};
+}
+async function tafsirFetch(s,a){
+  try{
+    const r=await fetch(`https://api.alquran.cloud/v1/ayah/${+s}:${+a}/ar.muyassar`);
+    const j=await r.json();
+    if(j&&j.data&&j.data.text)return {source:'التفسير الميسر (مجمع الملك فهد)',ref:surahName(+s)+' '+a,text:j.data.text};
+  }catch(e){}
+  return {error:'تعذر جلب التفسير من الإنترنت الآن',link:`https://tafsir.app/${+s}/${+a}`};
+}
+const QURAN_TOOLS=[
+  {name:'quran_search',description:'ابحث عن لفظ عربي في نص المصحف (رسم مصحف المدينة). يعيد عدد مرات وروده بلفظه، وعدد الآيات التي تحتوي حروفه، وأهم الآيات بنصها.',
+   input_schema:{type:'object',properties:{word:{type:'string',description:'اللفظ، مثل: فراش أو الشياطين'}},required:['word']}},
+  {name:'quran_verse',description:'اجلب نص آية أو آيات متتالية بالرقم (حتى 15 آية).',
+   input_schema:{type:'object',properties:{surah:{type:'integer'},ayah:{type:'integer'},to_ayah:{type:'integer'}},required:['surah','ayah']}},
+  {name:'shihab_search',description:'ابحث عن رمز أو لفظ في كتاب «البدر المنير في علم التعبير» للشهاب العابر وشرحه (قاموس رموز مرتب بالأبواب: السماء، الأرض، المياه، الحيوان، الأكل، الأبنية، الملابس، الصنائع، الأدوات، بنو آدم، الأعضاء، الموت، الساعة). يعيد مقاطع من الصفحات التي ورد فيها الرمز. استعمله للرموز الرئيسية في الرؤيا. النص مستخرج آلياً من صور ففيه أخطاء قراءة.',
+   input_schema:{type:'object',properties:{word:{type:'string',description:'الرمز بلفظ واحد أو لفظين، مثل: السيل أو الدجاجة'}},required:['word']}},
+  {name:'tafsir',description:'اجلب التفسير الميسر لآية من الإنترنت.',
+   input_schema:{type:'object',properties:{surah:{type:'integer'},ayah:{type:'integer'}},required:['surah','ayah']}}
+];
+async function runQuranTool(name,input){
+  if(name==='shihab_search'){
+    if(typeof SHIHAB_PAGES!=='undefined'&&SHIHAB_PAGES)return shihabSearch(SHIHAB_PAGES,input.word);
+    if(typeof WORKER_URL!=='undefined'&&WORKER_URL&&typeof settings!=='undefined'&&settings.code){try{return await W('/shihab',{code:settings.code,word:input.word})}catch(e){return {error:'تعذّر البحث في كتاب الشهاب العابر الآن'}}}
+    return {error:'البحث في كتاب الشهاب العابر غير متاح في هذا الوضع'};
+  }
+  await quranLoad();
+  if(name==='quran_search')return quranSearch(input.word);
+  if(name==='quran_verse')return quranVerse(input.surah,input.ayah,input.to_ayah);
+  if(name==='tafsir')return tafsirFetch(input.surah,input.ayah);
+  return {error:'أداة غير معروفة'};
+}
+
+const SHIHAB_PAGES=null;
+
+const $=s=>document.querySelector(s);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const settings=Object.assign({mode:'local',code:'',key:'',model:'claude-sonnet-5-5',debug:false,rounds:6},LS.get('muabbir_settings2',{}));if(settings.rounds<4)settings.rounds=6;
+const saveSettings=()=>LS.set('muabbir_settings2',settings);
+let sessions=LS.get('muabbir_sessions2',[]);
+let cur=null,SAMPLE=null,CONFIG=null,SUBSTATE='checking';
+const METHOD=$('#kb-method').textContent;
+const NUMBERS=$('#kb-numbers').textContent;
+const INSTRUCTIONS="";
+
+// ===================== modes =====================
+function modes(){
+  const m=[{id:'local',t:'تحليل مباشر',d:'من المنهج وقاموس الأعداد والمصحف والتفسير. يسألك ثم يعرض الرموز والآيات والمفاتيح، والتعبير النهائي لك.',p:'مجاني'}];
+  if(!WORKER_URL||!CONFIG||CONFIG.paid)m.push({id:'paid',t:'تعبير بالذكاء الاصطناعي',d:'Claude يحلل بالمنهج، ويبحث في المصحف والإنترنت، ويسألك ثم يعطيك التعبير مع الشرح.',p:CONFIG&&CONFIG.gumroad_price?(CONFIG.gumroad_price+' لمنامين'):(CONFIG&&CONFIG.packages?('من '+(CONFIG.packages[0].amount/100)+' ر.س'):'برسوم')});
+  if(ONLY_PAID)return m.filter(x=>x.id==='paid');
+  {const R={checking:'جارٍ التحقق من الاتصال بـ Claude…',outside:'يعمل فقط عند فتح رابط الصفحة داخل claude.ai (وليس من ملف أو موقع آخر).',unavailable:'سجّل الدخول إلى حسابك في Claude ثم أعد فتح الرابط. إذا كنت مسجلاً فهذه الميزة غير متاحة لحسابك في هذا العرض.'};
+  m.unshift({id:'sub',t:'Claude مباشرة (تجربة مجانية)',d:SAMPLE?'Claude يحلل بالمنهج ويبحث في المصحف ويسألك حتى يصل إلى التعبير. مجاني ضمن حسابك في Claude.':R[SUBSTATE]||R.unavailable,p:SAMPLE?'مجاني':'غير متاح الآن',off:!SAMPLE});}
+  const inClaude=!!(window.claude&&window.claude.use);
+  if(!inClaude&&(GEMINI_KEY||settings.gkey||(CONFIG&&CONFIG.gemini)))m.unshift({id:'gemini',t:'تعبير بالذكاء الاصطناعي (مجاني)',d:'يحلل بالمنهج، ويبحث في المصحف، ويسألك جولة بعد جولة حتى يصل إلى التعبير. بلا تسجيل ولا دفع.',p:'مجاني'});
+  if(SUBSTATE==='outside'){const i=m.findIndex(x=>x.id==='sub');if(i>=0)m.splice(i,1)}
+  if(ONLY_CLAUDE){const s=m.find(x=>x.id==='sub');if(s){s.t='التعبير بـ Claude';s.p=SAMPLE?'من حسابك':'غير متاح الآن'}return s?[s]:[]}
+  if(settings.key)m.push({id:'key',t:'مفتاحي الخاص',d:'للمطوّر: يستعمل مفتاح Anthropic المحفوظ في هذا الجهاز.',p:'حسب الاستخدام'});
+  return m;
+}
+function renderModes(){
+  const ms=modes();if(!ms.find(x=>x.id===settings.mode&&!x.off))settings.mode=ONLY_CLAUDE?'sub':(ONLY_PAID?'paid':'local');
+  $('#modes').innerHTML=ms.map(m=>`<button class="mode ${m.id===settings.mode?'on':''}" data-m="${m.id}" ${m.off?'style="opacity:.6"':''} data-off="${m.off?1:''}"><b>${esc(m.t)}</b><span>${esc(m.d)}</span><em class="price">${esc(m.p)}</em></button>`).join('');
+  $('#modes').querySelectorAll('.mode').forEach(b=>b.onclick=()=>{if(b.dataset.off){$('#startErr').innerHTML='<div class="err">'+esc(b.querySelector('span').textContent)+'</div>';return}$('#startErr').innerHTML='';settings.mode=b.dataset.m;saveSettings();renderModes()});
+  let bh='';
+  if(settings.mode==='sub'&&SAMPLE){
+    const M=[['','تلقائي (الأنسب)'],['claude-opus-5-5','Opus 5.5 — الأعمق'],['claude-sonnet-5-5','Sonnet 5.5 — متوازن'],['claude-haiku-5-5','Haiku 5.5 — الأسرع']];
+    bh=`<label>نموذج Claude</label><select id="subModel">${M.map(([v,l])=>`<option value="${v}" ${settings.subModel===v?'selected':''}>${l}</option>`).join('')}</select>`;
+  }
+  if(settings.mode==='paid'){
+    if(!WORKER_URL)bh='<p class="note">خدمة الدفع لم تُفعَّل بعد في هذه النسخة.</p>';
+    else bh=`<div class="bal"><span>${settings.code?`كودك: <b>${esc(settings.code)}</b> · الرصيد: <b id="balN">…</b>`:'ليس لديك رصيد بعد'}</span><button class="btn small" id="buyBtn">${settings.code?'زيادة الرصيد':'شراء رصيد'}</button></div>`;
+  }
+  $('#balBox').innerHTML=bh;
+  const sm=$('#subModel');if(sm)sm.onchange=()=>{settings.subModel=sm.value;saveSettings()};
+  const bb=$('#buyBtn');if(bb)bb.onclick=openBuy;
+  if(settings.mode==='paid'&&settings.code&&WORKER_URL)refreshBalance();
+  $('#startBtn').textContent=settings.mode==='local'?'ابدأ التحليل المباشر':'ابدأ التحليل';
+}
+
+// ===================== worker / payments =====================
+async function W(path,body){
+  const r=await fetch(WORKER_URL.replace(/\/$/,'')+path,{method:body?'POST':'GET',headers:{'content-type':'application/json'},body:body?JSON.stringify(body):undefined});
+  const d=await r.json().catch(()=>({ok:false,error:'استجابة غير مفهومة من الخادم'}));
+  if(!r.ok||d.ok===false){const e=new Error(d.error||('خطأ '+r.status));e.status=r.status;e.data=d;throw e}
+  return d;
+}
+async function loadConfig(){if(!WORKER_URL)return;try{CONFIG=await W('/config');if(CONFIG.gemini&&!(window.claude&&window.claude.use)&&!LS.get('muabbir_gem_set',false)){settings.mode='gemini';LS.set('muabbir_gem_set',true);saveSettings()}renderModes()}catch(e){}}
+async function refreshBalance(){
+  try{const d=await W('/balance',{code:settings.code});const n=$('#balN');if(n)n.textContent=d.credits;return d.credits}
+  catch(e){const n=$('#balN');if(n)n.textContent='؟';return null}
+}
+function loadMoyasar(){
+  return new Promise((res,rej)=>{
+    if(window.Moyasar)return res();
+    const l=document.createElement('link');l.rel='stylesheet';l.href='https://cdn.moyasar.com/mpf/1.15.0/moyasar.css';document.head.appendChild(l);
+    const s=document.createElement('script');s.src='https://cdn.moyasar.com/mpf/1.15.0/moyasar.js';s.onload=res;s.onerror=()=>rej(new Error('تعذر تحميل نموذج الدفع'));document.head.appendChild(s);
+  });
+}
+async function openBuy(){
+  if(!WORKER_URL){showModal('<h2>الدفع غير مفعّل</h2><p class="muted">لم يُربط هذا الإصدار بخادم الدفع بعد.</p><button class="btn ghost" data-close>إغلاق</button>');return}
+  if(!CONFIG)await loadConfig();
+  if(!CONFIG){showModal('<h2>تعذر الاتصال</h2><p class="muted">لم نتمكن من الوصول إلى خادم الدفع. حاول لاحقاً.</p><button class="btn ghost" data-close>إغلاق</button>');return}
+  if(CONFIG.gumroad_url){
+    showModal(`<h2>شراء تعبير منامين</h2>
+      <div class="pk on"><b>تعبير ${CONFIG.gumroad_credits||2} منام كاملين: أسئلة ثم تعبير مع الشرح</b><span>${esc(CONFIG.gumroad_price||'')}</span></div>
+      <ol class="muted" style="padding-inline-start:20px;line-height:1.9">
+        <li>اضغط «ادفع الآن» وأكمل الدفع بالبطاقة.</li>
+        <li>بعد الدفع يظهر لك <b>مفتاح الشراء</b> (License key)، ويصلك على بريدك أيضاً.</li>
+        <li>ارجع هنا والصق المفتاح، ثم اضغط «تفعيل».</li>
+      </ol>
+      <a class="btn" href="${esc(CONFIG.gumroad_url)}" target="_blank" rel="noopener" style="text-decoration:none">ادفع الآن</a>
+      <label>مفتاح الشراء</label><input id="gumKey" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off">
+      <div id="gumMsg"></div>
+      <button class="btn" id="gumBtn">تفعيل</button>
+      <button class="btn ghost" data-close>إغلاق</button>`);
+    $('#gumBtn').onclick=async()=>{
+      const k=$('#gumKey').value.trim();if(!k)return;
+      $('#gumMsg').innerHTML='<div class="loading"><span class="dots"><span></span><span></span><span></span></span> جارٍ التحقق…</div>';
+      try{const d=await W('/redeem-gumroad',{license_key:k,code:settings.code});
+        settings.code=d.code;settings.mode='paid';saveSettings();renderModes();$('#s_code').value=d.code;
+        $('#gumMsg').innerHTML=`<p class="note">✓ تم التفعيل. رصيدك: ${d.credits} منام.<br>كودك: <b>${esc(d.code)}</b> (احفظه لتستعمله من جهاز آخر)</p>`;
+      }catch(e){$('#gumMsg').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+    };
+    return;
+  }
+  let sel=CONFIG.packages[0];
+  const draw=()=>{
+    showModal(`<h2>شراء رصيد</h2><p class="muted" style="margin-top:0">كل رصيد = رؤيا واحدة كاملة: أسئلة ثم تعبير مع الشرح.</p>
+      ${CONFIG.packages.map(p=>`<div class="pk ${p.id===sel.id?'on':''}" data-p="${esc(p.id)}"><b>${esc(p.label)}</b><span>${p.amount/100} ر.س</span></div>`).join('')}
+      <div class="mysr-form"></div>
+      <p class="muted">الدفع آمن عبر ميسّر (مدى، فيزا، ماستركارد، STC Pay). بعد الدفع تعود إلى التطبيق ويظهر لك كود الرصيد.</p>
+      <button class="btn ghost" data-close>إلغاء</button>`);
+    document.querySelectorAll('.pk').forEach(el=>el.onclick=()=>{sel=CONFIG.packages.find(p=>p.id===el.dataset.p);draw()});
+    loadMoyasar().then(()=>{
+      if(cur)LS.set('muabbir_resume',cur.id);
+      window.Moyasar.init({element:'.mysr-form',amount:sel.amount,currency:'SAR',description:'معبّر — '+sel.label,
+        publishable_api_key:CONFIG.publishable_key,callback_url:location.origin+location.pathname,
+        methods:CONFIG.methods||['creditcard'],metadata:{package:sel.id,code:settings.code||''}});
+    }).catch(e=>{document.querySelector('.mysr-form').innerHTML='<div class="err">'+esc(e.message)+'</div>'});
+  };
+  draw();
+}
+async function handlePaymentReturn(){
+  const p=new URLSearchParams(location.search);
+  const id=p.get('id'),status=p.get('status');
+  if(!id||!status)return;
+  history.replaceState(null,'',location.pathname);
+  if(status!=='paid'){showModal(`<h2>لم تكتمل عملية الدفع</h2><p class="muted">${esc(p.get('message')||'')}</p><button class="btn ghost" data-close>إغلاق</button>`);return}
+  showModal('<h2>جارٍ تأكيد الدفع…</h2><div class="loading"><span class="dots"><span></span><span></span><span></span></span></div>');
+  try{
+    const d=await W('/redeem',{payment_id:id,code:settings.code});
+    settings.code=d.code;settings.mode='paid';saveSettings();renderModes();$('#s_code').value=d.code;
+    showModal(`<h2>تم الدفع ✓</h2><p>كود رصيدك:</p><div class="code">${esc(d.code)}</div><p class="muted">الرصيد الحالي: ${d.credits} رؤيا. احفظ هذا الكود لتستعمله من أي جهاز.</p><button class="btn" data-close>متابعة</button>`);
+  }catch(e){showModal(`<h2>تعذر تأكيد الدفع</h2><div class="err">${esc(e.message)}</div><p class="muted">رقم العملية: ${esc(id)} — احتفظ به وتواصل مع صاحب التطبيق إذا خُصم المبلغ.</p><button class="btn ghost" data-close>إغلاق</button>`)}
+}
+function showModal(html){
+  $('#modalRoot').innerHTML=`<div class="modal"><div class="card">${html}</div></div>`;
+  $('#modalRoot').querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$('#modalRoot').innerHTML='');
+}
+
+// ===================== AI engines =====================
+function parseJSON(t){
+  const m=[...String(t).matchAll(/<json>([\s\S]*?)<\/json>/g)];
+  let s=m.length?m[m.length-1][1]:t;
+  const a=s.indexOf('{'),b=s.lastIndexOf('}');
+  if(a<0||b<0)throw new Error('no json');
+  s=s.slice(a,b+1);
+  try{return JSON.parse(s)}catch(e){return JSON.parse(s.replace(/,\s*([}\]])/g,'$1'))}
+}
+async function anthropicDirect(msgs){
+  const res=await fetch('https://api.anthropic.com/v1/messages',{method:'POST',
+    headers:{'content-type':'application/json','x-api-key':settings.key,'anthropic-version':'2023-06-01','anthropic-dangerous-direct-browser-access':'true'},
+    body:JSON.stringify({model:settings.model,max_tokens:8000,
+      system:[{type:'text',text:'# المنهج المعتمد\n\n'+METHOD+'\n\n# قاموس الأعداد\n\n'+NUMBERS},{type:'text',text:INSTRUCTIONS,cache_control:{type:'ephemeral'}}],
+      tools:[...QURAN_TOOLS,{type:'web_search_20250305',name:'web_search',max_uses:5}],messages:msgs})});
+  const d=await res.json().catch(()=>({}));
+  if(!res.ok){const m=d&&d.error&&d.error.message;throw new Error(res.status===401?'المفتاح غير صحيح (401).':('خطأ من الخدمة ('+res.status+'): '+(m||'')))}
+  return d;
+}
+function quranBrief(){
+  if(!Q.ready)return '';
+  const toks=dreamTokens(cur.dream).slice(0,14);const out=[];
+  toks.forEach(t=>{let best=null;for(const w of wordForms(t)){const r=quranSearch(w,3);if(!r.error&&(!best||r.exact_form_occurrences>best.exact_form_occurrences))best=r}
+    if(best&&(best.exact_form_occurrences||best.verses_containing_letters))out.push(`«${t.orig}»: بلفظه ${best.exact_form_occurrences} مرة${best.exact_form_occurrences===1?' (ورد مرة واحدة: مفتاح محتمل)':''}. ${best.results.slice(0,2).map(v=>v.text+' ['+v.ref+']').join(' — ')}`)});
+  const nd=' '+arNorm(cur.dream)+' ';
+  SURAH_NAMES.forEach((n,i)=>{const k=arNorm(n);if(nd.includes(' سوره '+k+' ')||nd.includes(' سوره '+k.replace(/^ال/,'')+' '))out.push(`ورد اسم سورة ${n} (رقمها ${i+1}).`)});
+  return out.length?'\n\nنتائج البحث في نص المصحف عن ألفاظ الرؤيا (من نص مصحف المدينة، دقيقة):\n'+out.join('\n'):'\n\n(لم تُوجد ألفاظ الرؤيا في المصحف بلفظها.)';
+}
+async function geminiTurn(history,status){
+  const key=settings.gkey||GEMINI_KEY;const model=settings.gmodel||GEMINI_MODEL;
+  if(!key&&WORKER_URL){
+    status('يحلل الرؤيا…');
+    for(let attempt=0;attempt<3;attempt++){
+      try{const d=await W('/gemini',{messages:history});return d.text}
+      catch(e){if(e.status===429&&e.message==='busy'&&attempt<2){status('الخدمة المجانية مشغولة، ننتظر قليلاً…');await new Promise(z=>setTimeout(z,15000));continue}
+        if(e.message==='busy')throw new Error('الخدمة المجانية مشغولة الآن. جرّب بعد دقيقة، أو استعمل التحليل المباشر.');throw e}
+    }
+  }
+  const sys='# المنهج المعتمد\n\n'+METHOD+'\n\n# قاموس الأعداد\n\n'+NUMBERS+'\n\n# التعليمات\n\n'+INSTRUCTIONS+'\n\n(في هذا الوضع لا توجد أدوات: نتائج البحث في المصحف مرفقة في أول رسالة، فاعتمد عليها في الآيات وأعداد الورود. ولا تذكر آية ليست في النتائج إلا إذا كنت متيقناً من نصها حرفياً.)';
+  const contents=history.map(m=>({role:m.role==='assistant'?'model':'user',parts:[{text:m.content}]}));
+  status('يحلل الرؤيا…');
+  const models=[...new Set([model,'gemini-flash-latest','gemini-flash-lite-latest'])];
+  const wait=ms=>new Promise(z=>setTimeout(z,ms));let lastErr='';
+  for(const mdl of models){
+    for(let attempt=0;attempt<3;attempt++){
+      let r,d;
+      try{r=await fetch(`https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(mdl)}:generateContent`,{method:'POST',headers:{'content-type':'application/json','x-goog-api-key':key},
+        body:JSON.stringify({systemInstruction:{parts:[{text:sys}]},contents,generationConfig:{temperature:0.6,maxOutputTokens:8192}})});
+        d=await r.json().catch(()=>({}));}catch(e){lastErr='net';await wait(4000);continue}
+      if(r.status===503||r.status===500||r.status===429){
+        lastErr=r.status;
+        if(attempt<(r.status===429?2:1)){status(r.status===429?'الخدمة المجانية مشغولة، ننتظر قليلاً…':'الخادم مزدحم، نعيد المحاولة…');await wait(r.status===429?15000:4000);continue}
+        status('نجرّب نموذجاً آخر…');break;
+      }
+      if(!r.ok){const m=d&&d.error&&d.error.message||'';
+        if(r.status===404){lastErr=404;break}
+        if(r.status===400&&/API key/i.test(m))throw new Error('مفتاح Gemini غير صالح.');
+        if(r.status===403)throw new Error('مفتاح Gemini مقيّد ولا يسمح بهذا الموقع. راجع قيود المفتاح.');
+        throw new Error('خطأ من Gemini ('+r.status+'): '+m)}
+      const parts=(((d.candidates||[])[0]||{}).content||{}).parts||[];
+      const text=parts.filter(p=>p.text&&!p.thought).map(p=>p.text).join('');
+      if(!text){lastErr='empty';await wait(2000);continue}
+      return text;
+    }
+  }
+  if(lastErr===404)throw new Error('اسم نموذج Gemini غير صحيح. انسخ الاسم من aistudio.google.com وضعه في الإعدادات.');
+  if(lastErr==='net')throw new Error('تعذّر الاتصال بخوادم Gemini. إذا فتحت الملف من تطبيق «الملفات» أو من معاينة واتساب فهي تمنع الاتصال: افتح رابط الموقع في Safari. وإن كنت في المتصفح فتأكد من الإنترنت.');
+  if(lastErr==='empty')throw new Error('وصل رد فارغ من Gemini. أعد المحاولة.');
+  if(lastErr===429)throw new Error('انتهى الحد المجاني للدقيقة أو لليوم. جرّب بعد قليل، أو استعمل التحليل المباشر.');
+  throw new Error('خوادم Gemini المجانية مزدحمة الآن. اضغط «إعادة المحاولة» بعد دقيقة، وإجاباتك محفوظة.');
+}
+async function aiTurn(history,status){
+  if(cur.mode==='gemini'){const h=history.map((m,i)=>i===0&&!cur.qb?{role:m.role,content:m.content}:m);return geminiTurn(h,status)}
+  const mode=cur.mode;
+  if(mode==='sub'){
+    const head='# المنهج المعتمد\n\n'+METHOD+'\n\n# قاموس الأعداد\n\n'+NUMBERS+'\n\n# التعليمات\n\n'+INSTRUCTIONS+'\n\n(في هذا الوضع: أدوات المصحف متاحة، والبحث في الإنترنت غير متاح، والتفسير يُجلب بأداة tafsir إن أمكن.)\n\n---\n\n';
+    const msgs=history.map((m,i)=>({role:m.role,content:i===0?head+m.content:m.content}));
+    const tools=QURAN_TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.input_schema,execute:async inp=>{status('يبحث في المصحف…');return await runQuranTool(t.name,inp)}}));
+    try{const o={modelTier:'complex',cache:false,tools};if(settings.subModel){o.model=settings.subModel}const r=await SAMPLE(msgs,o);return r.text||''}
+    catch(e){
+      const M={not_granted:'لم تسمح للتطبيق باستخدام Claude.',rate_limited:'وصلت حد الاستخدام مؤقتاً. حاول بعد قليل.',session_expired:'انتهت الجلسة، سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً.'};
+      throw new Error(M[e&&e.code]||('تعذّر الاتصال ('+((e&&e.code)||'خطأ')+').'));
+    }
+  }
+  let convo=history.map(m=>({role:m.role,content:m.content}));
+  for(let i=0;i<14;i++){
+    let d;
+    if(mode==='paid'){
+      try{d=await W('/chat',{code:settings.code,session:cur.id,messages:convo})}
+      catch(e){if(e.status===402||e.status===401){cur.needBuy=true}throw e}
+      if(typeof d.credits==='number'){const n=$('#balN');if(n)n.textContent=d.credits}
+    } else d=await anthropicDirect(convo);
+    const blocks=d.content||[];
+    if(d.stop_reason==='tool_use'){
+      convo.push({role:'assistant',content:blocks});
+      const results=[];
+      for(const b of blocks.filter(b=>b.type==='tool_use')){
+        status(b.name==='tafsir'?'يقرأ التفسير…':'يبحث في المصحف عن «'+(b.input&&b.input.word||'')+'»…');
+        let out;try{out=await runQuranTool(b.name,b.input||{})}catch(e){out={error:e.message}}
+        results.push({type:'tool_result',tool_use_id:b.id,content:JSON.stringify(out).slice(0,12000)});
+      }
+      convo.push({role:'user',content:results});continue;
+    }
+    if(d.stop_reason==='pause_turn'){convo.push({role:'assistant',content:blocks});status('يبحث في الإنترنت…');continue}
+    return blocks.filter(b=>b.type==='text').map(b=>b.text).join('');
+  }
+  throw new Error('استغرق التحليل خطوات كثيرة. أعد المحاولة.');
+}
+async function ask(userText){
+  cur.messages.push({role:'user',content:userText});
+  cur.busy=true;cur.error=null;cur.statusText='';renderSession();scrollEnd();
+  const status=t=>{cur.statusText=t;const el=document.querySelector('#busyText');if(el)el.textContent=t};
+  try{
+    let text=await aiTurn(cur.messages,status),obj;
+    try{obj=parseJSON(text)}catch(e){
+      text=await aiTurn(cur.messages.concat([{role:'assistant',content:text||'…'},{role:'user',content:'ردّك لم يكن بصيغة JSON صحيحة. أعد نفس الرد كاملاً كائن JSON واحداً صحيحاً داخل <json></json> فقط.'}]),status);
+      obj=parseJSON(text);
+    }
+    if(obj.phase==='questions'&&(!obj.questions||!obj.questions.length))obj.phase='interpretation';
+    cur.messages.push({role:'assistant',content:'<json>'+JSON.stringify(obj)+'</json>'});
+    if(obj.phase==='questions'){cur.rounds++;cur.ui.push({type:'questions',data:obj,answers:{},done:false})}
+    else{cur.ui.push({type:'interp',data:obj});cur.status='done'}
+  }catch(e){cur.messages.pop();cur.error=e.message;cur.retry=userText}
+  cur.busy=false;save();renderSession();scrollEnd();
+}
+
+// ===================== LOCAL ENGINE =====================
+const STOP=new Set('في من الى إلى على عن ان أن إن كان كانت كنت رايت رأيت رايتها انني أنني اني إني انه أنه انها أنها قال قالت قلت ثم هو هي هم انا أنا انت لي له لها لهم معي مع هذا هذه ذلك تلك التي الذي الذين كل بعض عند حتى لم لن لا ما ماذا يا او أو قد لقد وكان وكانت وجدت وجدتها رأت راى رأى عليه عليها اليه إليه منه منها فيه فيها بها به وهو وهي ونحن نحن كأن كانه كأنه جدا جداً شيء شي مثل بين بعد قبل فوق تحت داخل خارج اخرى أخرى اخر آخر نفس نفسي عندي حين عندما لما منام المنام الحلم حلمت اذا إذا يوم هناك هنا كذلك ايضا أيضا سورة سوره اقرأ اقرا قل قول اللهم دعاء الدنيا والآخرة الاخره'.split(' ').map(w=>arNorm(w)));
+const NUMWORDS={'واحد':1,'واحده':1,'اثنين':2,'اثنان':2,'اثنتين':2,'ثلاث':3,'ثلاثه':3,'اربع':4,'اربعه':4,'خمس':5,'خمسه':5,'ست':6,'سته':6,'سبع':7,'سبعه':7,'ثمان':8,'ثمانيه':8,'ثماني':8,'تسع':9,'تسعه':9,'عشر':10,'عشره':10,'عشرين':20,'عشرون':20,'ثلاثين':30,'اربعين':40,'خمسين':50,'ستين':60,'سبعين':70,'ثمانين':80,'تسعين':90,'مائه':100,'ميه':100,'مئه':100,'الف':1000,'مليون':1000000};
+let KB=null;
+function buildKB(){
+  if(KB)return KB;
+  const entries=[];let h2='',h3='';
+  const push=(key,body,raw)=>{entries.push({sec:h3?h2+' › '+h3:h2,key,body,raw,nk:arNorm(key),nb:arNorm(body)})};
+  for(const line of METHOD.split('\n')){
+    const l=line.trim();if(!l)continue;
+    if(l.startsWith('## ')){h2=l.slice(3);h3='';continue}
+    if(l.startsWith('### ')){h3=l.slice(4);continue}
+    if(l.startsWith('|')){
+      const cells=l.split('|').slice(1,-1).map(c=>c.trim());
+      if(!cells.length||/^-+$/.test(cells[0].replace(/\s/g,''))||cells[0]==='الرمز'||cells[0]==='الغرض')continue;
+      push(cells[0],cells.slice(1).join(' — '),l);continue;
+    }
+    const strip=l.replace(/^[-*\d.]+\s*/,'');
+    const bm=strip.match(/^\*\*(.+?)\*\*[:：]?\s*(.*)$/);
+    if(bm){
+      // split "A B. C D." sentences into separate keyed entries when the body is a list of "symbol meaning."
+      push(bm[1].replace(/[:：]$/,''),bm[2],l);
+      bm[2].split(/[.،]\s+/).forEach(sn=>{const w=sn.trim().split(' ');if(w.length>=2&&w.length<=14)push(w.slice(0,2).join(' '),sn,sn)});
+      continue;
+    }
+    push('',strip.replace(/\*\*/g,''),l);
+  }
+  const nums=[];
+  for(const line of NUMBERS.split('\n')){
+    const l=line.trim();if(!l.startsWith('|'))continue;
+    const cells=l.split('|').slice(1,-1).map(c=>c.trim());
+    if(cells.length<2||cells[0]==='العدد'||/^-+$/.test(cells[0].replace(/\s/g,'')))continue;
+    nums.push({key:cells[0],meaning:cells[1],evidence:cells[2]||''});
+  }
+  const bank=[];let inBank=false;
+  for(const line of METHOD.split('\n')){
+    if(line.startsWith('## '))inBank=line.includes('بنك أسئلة');
+    if(inBank&&line.startsWith('|')){
+      const c=line.split('|').slice(1,-1).map(x=>x.trim());
+      if(c.length<2||c[0]==='الغرض'||/^-+$/.test(c[0].replace(/\s/g,'')))continue;
+      c[1].split('؟').map(x=>x.trim()).filter(x=>x.length>4).forEach(q=>bank.push({cat:c[0],q:q+'؟'}));
+    }
+  }
+  KB={entries,nums,bank};return KB;
+}
+function dreamTokens(text){
+  const raw=String(text).split(/[\s،,.؛;:!؟?()\[\]"«»\-–]+/).filter(Boolean);
+  const seen=new Set(),out=[];
+  for(const r of raw){
+    const t=arNorm(r,false).replace(/\s/g,'');
+    if(t.length<3||STOP.has(t))continue;
+    let base=t;
+    for(const p of ['وال','فال','بال','كال','لل','ال','و','ف','ب']){if(base.startsWith(p)&&base.length-p.length>=3){base=base.slice(p.length);break}}
+    if(base.length<3||STOP.has(base)||seen.has(base))continue;
+    seen.add(base);out.push({orig:r.replace(/[ً-ْ]/g,''),norm:t,base});
+  }
+  return out;
+}
+function wordForms(t){
+  const b=t.base;const f=new Set([t.norm||arNorm(t.orig),b]);
+  for(const suf of ['ه','ات','ين','ون','ي','ها','هم','تي','ته','ني','نا','وا','ان','ك']){if(b.endsWith(suf)&&b.length-suf.length>=3)f.add(b.slice(0,-suf.length))}
+  if(b.endsWith('ات')&&b.length>=4)f.add(b.slice(0,-2)+'ه');
+  return [...f];
+}
+function extractNumbers(text){
+  const t=String(text).replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+  const out=[];const dates=[];
+  (t.match(/\d{1,2}\s*[\/\-.]\s*\d{1,2}(\s*[\/\-.]\s*\d{2,4})?/g)||[]).forEach(d=>dates.push(d.replace(/\s/g,'')));
+  (t.match(/\d+/g)||[]).forEach(n=>out.push(+n));
+  arNorm(text).split(' ').forEach(w=>{let x=w;for(const p of ['و','ب','ال']){if(x.startsWith(p)&&NUMWORDS[x.slice(p.length)]){x=x.slice(p.length);break}}if(NUMWORDS[x])out.push(NUMWORDS[x])});
+  return {nums:[...new Set(out)].filter(n=>n>0).slice(0,8),dates:[...new Set(dates)]};
+}
+function numRow(n){
+  const {nums}=buildKB();
+  let r=nums.find(x=>x.key===String(n));
+  if(!r)r=nums.find(x=>x.key.split(/[\/,]/).map(s=>s.trim()).includes(String(n)));
+  if(!r)r=nums.find(x=>{const m=x.key.match(/^(\d+)\s*[–-]\s*(\d+)$/);return m&&n>=+m[1]&&n<=+m[2]});
+  return r;
+}
+function numOps(n){
+  const s=String(n);const ops=[];
+  if(s.length>1){ops.push('مجموع الأرقام: '+s.split('').reduce((a,b)=>a+ +b,0));ops.push('العكس: '+s.split('').reverse().join(''));}
+  if(s.length>=2&&s.length<=4){const a=s.slice(0,s.length-2||1),b=s.slice(s.length-2||1);ops.push('كتاريخ: '+(s.length===2?s[0]+'/'+s[1]:a+'/'+b))}
+  if(/0+$/.test(s)&&n>=10)ops.push('بحذف الأصفار: '+s.replace(/0+$/,''));
+  if(n>=1&&n<=114&&Q.ready)ops.push('السورة رقم '+n+': '+surahName(n));
+  return ops;
+}
+const NOUNS={
+  body:'راس راسي وجه عين عيون اذن انف فم سن اسنان ضرس لسان رقبه يد ايدي اصبع اصابع صدر قلب بطن ظهر رجل ساق قدم شعر دم جرح كبد ركبه كتف جسم جسد',
+  prop:'بيت دار شقه ارض محل ورشه سياره عربيه مزرعه محطه عماره ذهب مال فلوس ريال جنيه بقره حمار جمل غنم خروف مفتاح دكان بستان',
+  person:'رجل امراه شاب فتاه شيخ طفل ولد بنت صديق صديقه اخ اخت ام اب جد جده عم عمه خال خاله زوج زوجه طبيب دكتور معلم اقارب قريب شخص جار جاره ملك امير',
+  place:'محطه مطار مسجد سوق مستشفي مدرسه جامعه مترو قطار ملاهي بحر نهر جبل طريق مقبره صحراء غابه سجن'
+};
+const NSET={};for(const k in NOUNS)NSET[k]=new Set(NOUNS[k].split(' '));
+function classify(t){
+  const forms=new Set(wordForms(t).map(f=>arNorm(f)));
+  for(const f of [...forms]){if(f.endsWith('ه'))forms.add(f.slice(0,-1))}
+  for(const k of ['person','body','prop','place'])for(const f of forms)if(NSET[k].has(f))return k;
+  return '';
+}
+function inQuran(t){if(!Q.ready)return null;for(const w of wordForms(t)){const r=quranSearch(w,3);if(!r.error&&(r.exact_form_occurrences||r.verses_containing_letters))return r}return false}
+function pickQuestions(dream,p,toks,numbers){
+  const {entries}=buildKB();const qs=[];const mNorm=arNorm(METHOD+' '+NUMBERS);
+  // 1) unclear words: not in Quran and not in the method
+  if(Q.ready)toks.forEach(t=>{
+    if(qs.length>=2||classify(t)||t.base.length<4)return;
+    const inM=wordForms(t).some(f=>f.length>=3&&mNorm.includes(arNorm(f)));
+    if(!inM&&inQuran(t)===false)qs.push({about:t.orig,kind:'clarify',text:`ماذا تقصد بكلمة «${t.orig}»؟ اشرحها إن كانت كلمة عامية أو اسماً خاصاً.`,options:['واضحة بمعناها المعروف']});
+  });
+  // 2) main symbol: once in Quran, else first symbol found in the method
+  let main=null;
+  if(Q.ready)main=toks.find(t=>{const r=inQuran(t);return r&&r.exact_form_occurrences===1});
+  if(!main)main=toks.find(t=>wordForms(t).some(f=>entries.some(e=>e.nk&&e.nk.split(' ').includes(arNorm(f)))));
+  if(!main)main=toks[0];
+  if(main)qs.push({about:main.orig,kind:'screen',text:`هل كان «${main.orig}» يشغلك قبل النوم، أو هو جزء من عملك أو عادتك اليومية؟`,options:['نعم','لا'],hint:'yes:قد يكون هذا الجزء حديث نفس، فلا يُعبَّر إلا ما زاد عليه'});
+  // 3) one question per classified symbol
+  const T={
+    body:x=>({text:`هل تشكو من ألم أو مشكلة في «${x}» أو ما يقابله في جسمك؟`,hint:`yes:الإجابة عن «${x}» ترجّح أن الرؤيا في الصحة`}),
+    prop:x=>({text:`هل عندكم «${x}» أو ملك يشبهه، وهل عليه خلاف أو أمر معلّق؟`,hint:`yes:«${x}» يطابق ملكاً في واقعك، فالرؤيا في المال أو الأملاك`}),
+    person:x=>({text:`هل «${x}» في الرؤيا شخص تعرفه في الواقع؟ ما صلتك به أو ما اسمه؟`,options:['نعم أعرفه','لا أعرفه'],hint:`yes:الشخص معروف لك، فقد تكون الرؤيا فيه أو في معنى اسمه`}),
+    place:x=>({text:`هل لك صلة بـ«${x}» في الواقع، أو تنوي الذهاب إليه قريباً؟`,hint:`yes:«${x}» من واقعك، فقد يكون حديث نفس أو إشارة إلى أمر قريب`})
+  };
+  const used=new Set(qs.map(q=>q.about));
+  toks.forEach(t=>{if(qs.length>=6||used.has(t.orig))return;const k=classify(t);if(!k)return;const q=T[k](t.orig);used.add(t.orig);
+    qs.push(Object.assign({about:t.orig,kind:k,options:['نعم','لا','لا أدري']},q))});
+  // 4) numbers
+  const n0=numbers.dates[0]||numbers.nums[0];
+  if(n0!=null&&qs.length<7)qs.push({about:String(n0),kind:'num',text:`هل للرقم ${n0} صلة بعمرك أو بمبلغ أو بعدد أشخاص أو بموعد عندك؟`,options:['نعم','لا','لا أدري'],hint:`yes:الرقم ${n0} يطابق شيئاً في واقعك`});
+  // 5) similarity for the main symbol if few questions
+  if(qs.length<3&&main)qs.push({about:main.orig,kind:'sim',text:`هل في حياتك شيء يشبه «${main.orig}» في شكله أو وظيفته أو اسمه؟`,options:[],hint:'any:تشابه من واقعك'});
+  cur&&(cur.localMain=main?main.orig:'');
+  return qs.map((q,i)=>Object.assign({id:'l'+i},q));
+}
+async function localStart(){
+  buildKB();cur.busy=true;cur.statusText='يقرأ الرؤيا ويبحث عن ألفاظها في المصحف…';renderSession();
+  await quranLoad();cur.busy=false;
+  const toks=dreamTokens(cur.dream);const numbers=extractNumbers(cur.dream);
+  const qs=pickQuestions(cur.dream,cur.profile,toks,numbers);
+  cur.local={toks,numbers};
+  cur.ui.push({type:'questions',data:{intro:'أجب عن هذه الأسئلة أولاً، ثم يُعرض لك التحليل.',questions:qs},answers:{},done:false,local:true});
+  save();renderSession();
+  quranLoad();
+}
+async function localAnalyze(){
+  cur.busy=true;cur.statusText='يجمع الرموز والآيات…';renderSession();
+  await quranLoad();
+  const {entries}=buildKB();const {toks,numbers}=cur.local;const res={symbols:[],quran:[],numbers:[],screening:[],quranOk:Q.ready};
+  // screening
+  const ctx=arNorm([cur.profile.job,cur.profile.concern,cur.profile.health].join(' '));
+  toks.forEach(t=>{if(ctx&&t.base.length>=3&&ctx.includes(t.base))res.screening.push(`«${t.orig}» له صلة بما يشغلك أو بعملك، فقد تكون الرؤيا أو هذا الجزء منها حديث نفس.`)});
+  // symbols from method
+  toks.forEach(t=>{
+    const forms=wordForms(t).map(x=>arNorm(x)).filter(x=>x.length>=3);
+    const hit=e=>forms.some(f=>e.nk.split(' ').some(w=>w===f||w==='ال'+f||(f.length>=4&&w.startsWith(f))||(w.length>=4&&f.startsWith(w)&&f.length-w.length<=2)));
+    const list=entries.filter(e=>e.nk&&hit(e)).slice(0,3);
+    if(list.length&&res.symbols.length<10)res.symbols.push({word:t.orig,items:list.map(e=>({sec:e.sec,key:e.key,body:e.body}))});
+  });
+  // quran
+  if(Q.ready){
+    toks.slice(0,14).forEach(t=>{
+      let best=null;
+      for(const w of wordForms(t)){const r=quranSearch(w,6);if(!r.error&&(!best||r.exact_form_occurrences>best.exact_form_occurrences))best=r}
+      if(best&&(best.exact_form_occurrences||best.verses_containing_letters))res.quran.push({word:t.orig,r:best});
+    });
+    res.quran.sort((a,b)=>(a.r.exact_form_occurrences===1?-1:0)-(b.r.exact_form_occurrences===1?-1:0));
+  }
+  // surahs & supplications
+  res.surahs=[];const nd=' '+arNorm(cur.dream)+' ';
+  const SD={"الفاتحة": "افتتاح أو بداية أمر جديد (عمل، مشروع، محل)", "البقرة": "البقر سنون (معكوس خفي)، أو رزق ومال وماشية", "آل عمران": "العمران: بناء أو ترميم أو عمارة", "النساء": "أمر يخص النساء، أو النسيان (نَسِيَ)", "المائدة": "مائدة: وليمة أو عزومة أو طعام", "الأنعام": "أنعام: ماشية، أو نِعمة", "الأعراف": "العُرف والعادة، أو حال بين حالين", "الأنفال": "النَّفَل: زيادة أو مكافأة أو غنيمة", "التوبة": "التوبة: رجوع عن أمر", "يونس": "الأُنس: ونيس أو صحبة", "هود": "الهدوء أو التهدئة", "يوسف": "الأسف والحزن، أو فقد ثم لقاء", "الرعد": "صوت مرتفع أو خوف مفاجئ", "إبراهيم": "الضيف والكرم، أو البرّ بالأب", "الحجر": "الحَجْر: منع أو حجر صحي، أو حجارة", "النحل": "العسل والشفاء، أو النحول (نقص الوزن)", "الإسراء": "سفر بالليل", "الكهف": "عزلة أو مكان مغلق، أو نوم طويل", "مريم": "حمل وولادة", "طه": "الطهارة", "الأنبياء": "النبأ: خبر يصل", "الحج": "الحج أو العمرة، أو الحُجّة والدليل", "المؤمنون": "الأمن والأمان", "النور": "أشعة أو تصوير، أو هداية ووضوح", "الفرقان": "الفُرقة والفراق، أو التمييز بين أمرين", "الشعراء": "الشِّعر، أو الشَّعر", "النمل": "التنميل في الأطراف، أو كثرة وعمل جماعي", "القصص": "القَصّ (قص الشعر أو القماش)، أو قصة وخبر", "العنكبوت": "بيت ضعيف أو شبكة", "الروم": "الرَّوْم: طلب ورغبة في أمر", "لقمان": "اللقمة: طعام، أو حكمة ونصيحة أب لابنه", "السجدة": "خضوع أو صلاة", "الأحزاب": "تحزّب واجتماع جماعة ضد أحد", "سبأ": "التفرق (تفرقوا أيادي سبأ)، أو سبي وأسر", "فاطر": "الفِطر أو الإفطار، أو ابتداء شيء", "يس": "اليأس من أمر ما", "الصافات": "اصطفاف أو طابور أو انتظار", "ص": "الصيد، أو الصبر", "الزمر": "زُمَر: جماعات، أو المزمار", "غافر": "المغفرة والعفو والمسامحة", "فصلت": "التفصيل أو الخياطة، أو الفصل والانفصال", "الشورى": "الاستشارة", "الزخرف": "الزخرفة: تزيين أو ديكور أو أثاث", "الدخان": "تعطّل شيء، كدخان يخرج من آلة أو سيارة أو جهاز", "الجاثية": "الجثو على الركب، أو ألم في الركبة", "الأحقاف": "الرمال والصحراء", "محمد": "الحمد والشكر على نعمة", "الفتح": "الفتح والفرج والنجاح، أو فتح محل", "الحجرات": "الغرف (حجرات البيت)", "ق": "القوة أو القرب", "الذاريات": "الرياح والتفريق والتشتت", "الطور": "الأطوار والمراحل، أو جبل", "النجم": "الشهرة أو النجاح", "القمر": "الجمال، أو مدة شهر", "الرحمن": "الرحمة، أو الرَّحِم والحمل", "الواقعة": "حادث أو وقوع أو سقوط", "الحديد": "القوة، أو نقص الحديد في الدم", "المجادلة": "جدال مع من يجب احترامه (أم، أب، زوج)", "الحشر": "زحام أو حشر في مكان ضيق", "الممتحنة": "امتحان أو اختبار", "الصف": "طابور أو صف دراسي", "الجمعة": "اجتماع أو جمع، أو يوم الجمعة", "المنافقون": "النفاق والخداع", "التغابن": "الغَبْن: خسارة في بيع أو شراء", "الطلاق": "الطلاق، أو الانطلاق", "التحريم": "منع أو تحريم أمر على النفس", "الملك": "التملك أو السلطة أو الوظيفة", "القلم": "الكتابة أو الدراسة", "الحاقة": "الحق والاستحقاق", "المعارج": "الصعود: درج أو مصعد أو ترقية", "نوح": "النواح والبكاء، أو سفينة", "الجن": "الخفاء أو الجنون، أو الجن", "المزمل": "التغطي باللحاف: برد أو حمّى", "المدثر": "الدثار: غطاء، أو برد", "القيامة": "القيام والنهوض بعد مرض", "الإنسان": "النسيان، أو الإنس", "المرسلات": "رسائل أو إرسال", "النبأ": "خبر عظيم", "النازعات": "النزع والخلع (خلع ضرس مثلاً)، أو نزاع", "عبس": "العبوس والغضب", "التكوير": "اللف والتكوير، أو كرة", "الانفطار": "تشقق، أو إفطار", "المطففين": "التطفيف: نقص الكيل والغش في المعاملة", "الانشقاق": "تصدع أو شق", "البروج": "الأبراج: مبانٍ عالية", "الطارق": "زائر بالليل، أو طرق الباب", "الأعلى": "العلو والترقية", "الغاشية": "الإغماء أو الغشيان", "الفجر": "بداية جديدة، أو انفجار", "البلد": "سفر إلى بلد، أو الإقامة", "الشمس": "حرارة، أو شهرة وظهور", "الليل": "السهر أو الظلمة", "الضحى": "فرج بعد ضيق", "الشرح": "انشراح الصدر، أو تشريح وعملية جراحية", "التين": "التين، أو الثمر", "العلق": "التعلق، أو الحمل المبكر (العلقة)", "القدر": "القيمة والمنزلة، أو قِدر الطبخ", "البينة": "دليل واضح أو إثبات", "الزلزلة": "اضطراب أو اهتزاز", "العاديات": "الجري والسرعة، أو العداوة", "القارعة": "صداع يقرع الرأس", "التكاثر": "الكثرة، أو تكاثر خلايا أو أولاد", "العصر": "الضغط والعصر، أو وقت العصر", "الهمزة": "الهمز: الغيبة والتنقص", "الفيل": "الضخامة أو السمنة", "قريش": "القرش: مال قليل", "الماعون": "الأواني، أو منع المساعدة", "الكوثر": "خير كثير", "الكافرون": "الجحود، أو المفاصلة والتبرؤ", "النصر": "الفوز والنصر", "المسد": "الحبل", "الإخلاص": "الخلاص من أمر، أو الإخلاص", "الفلق": "الشق، أو الصباح، أو الحسد", "الناس": "الاجتماع بالناس، أو النسيان"};
+  SURAH_NAMES.forEach((n,i)=>{const k=arNorm(n);const k2=k.replace(/^ال/,'');
+    if(nd.includes(' سوره '+k+' ')||nd.includes(' سوره '+k2+' ')||(i===35&&nd.includes(' ياسين ')))res.surahs.push({n:i+1,name:n,hint:SD[n]||'خذ المعنى من لفظ الاسم'})});
+  res.dua=/دعاء|اللهم|ذكر|استغفار|تسبيح/.test(nd);
+  // numbers
+  numbers.nums.forEach(n=>res.numbers.push({n,row:numRow(n),ops:numOps(n)}));
+  numbers.dates.forEach(d=>res.numbers.push({n:d,date:true,ops:['قسّم التاريخ إلى أرقامه وعبّر كل رقم: '+d.split(/[\/\-.]/).map(x=>x+(numRow(+x)?' ('+numRow(+x).meaning.split('،')[0]+')':'')).join(' · ')]}));
+  cur.ui.push({type:'local',data:res});cur.status='done';cur.busy=false;save();renderSession();scrollEnd();
+  // fetch tafsir for verses of once-only words
+  for(const q of res.quran.filter(x=>x.r.exact_form_occurrences===1).slice(0,3)){
+    const v=q.r.results.find(x=>x.exact);if(!v)continue;
+    const t=await tafsirFetch(v.s,v.a);if(t.text){q.tafsir=t.text;save();renderSession()}
+  }
+}
+function renderLocal(d){
+  const sm=localSummary(d);
+  let h=`<div class="card interp"><h2>الخلاصة</h2><p style="font-size:18px;font-weight:700;line-height:1.9;margin:8px 0">${esc(sm.final)}</p>
+    ${sm.why.length?`<h3>لماذا؟</h3><ul style="margin:0;padding-inline-start:20px">${sm.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
+    <p class="muted" style="font-size:13px">خلاصة آلية من المنهج والمصحف، وليست تعبيراً كاملاً. للتعبير المجمل مع الربط بين الرموز استعمل التعبير بالذكاء الاصطناعي.</p>
+    <details><summary>تفاصيل الأدلة</summary>`;
+  if(d.screening.length)h+=`<h3>١. الفرز</h3>${d.screening.map(s=>`<div class="ev">${esc(s)}</div>`).join('')}`;
+  h+=`<h3>٢. المثل المضروب في القرآن</h3>`;
+  if(!d.quranOk)h+=`<div class="note">تعذر تحميل نص المصحف (يحتاج اتصالاً بالإنترنت). ابحث يدوياً: <a href="https://quran.com/search?q=${encodeURIComponent(cur.dream.slice(0,40))}" target="_blank" rel="noopener">quran.com</a></div>`;
+  else if(!d.quran.length)h+=`<p class="muted">لم تُوجد ألفاظ الرؤيا في المصحف بلفظها. جرّب مرادفاتها أو مشتقاتها.</p>`;
+  d.quran.forEach(q=>{
+    const r=q.r;const once=r.exact_form_occurrences===1;
+    h+=`<div class="ev"><div><span class="k">«${esc(q.word)}»</span>${once?'<span class="key1">ورد مرة واحدة: مفتاح محتمل</span>':''}</div>
+      <div class="s">بلفظه: ${r.exact_form_occurrences} مرة في ${r.verses_with_exact_form} آية · آيات فيها هذه الحروف: ${r.verses_containing_letters}</div>
+      ${r.results.slice(0,once?2:3).map(v=>`<div class="vs">${esc(v.text)} <small>(${esc(v.ref)})</small> <small><a href="https://tafsir.app/${v.s}/${v.a}" target="_blank" rel="noopener">التفسير</a> · <a href="https://quran.com/${v.s}/${v.a}" target="_blank" rel="noopener">السياق</a></small></div>`).join('')}
+      ${q.tafsir?`<div class="muted"><b>التفسير الميسر:</b> ${esc(q.tafsir)}</div>`:''}
+      ${once?`<div class="muted">بحسب المنهج: اقرأ سياق السورة (اسمها، سبب نزولها، أطرافها، أحكامها) وحوّل أطرافها إلى أسئلة.</div>`:''}</div>`;
+  });
+  if(d.surahs&&d.surahs.length)h+=d.surahs.map(s=>`<div class="ev"><div class="k">سورة ${esc(s.name)} (${s.n})</div><div>وجهان يُجمع بينهما: <b>الاشتقاق من اسمها</b> — ${esc(s.hint)}، و<b>محتواها</b>: قصصها وآياتها وسبب نزولها وأطرافها.</div><div class="s"><a href="https://quran.com/${s.n}" target="_blank" rel="noopener">اقرأ السورة</a> · <a href="https://tafsir.app/${s.n}/1" target="_blank" rel="noopener">التفسير</a></div></div>`).join('');
+  if(d.dua)h+=`<div class="ev"><div class="k">الدعاء والذكر</div><div>وجهان: أن يردّده فعلاً في اليقظة، أو الاشتقاق من لفظه (مثل «أصلحني»: إصلاح شيء في البيت).</div></div>`;
+  h+=`<h3>٣. الرموز من المنهج</h3>`;
+  if(!d.symbols.length)h+=`<p class="muted">لم أجد رموز الرؤيا في القاموس المختار. ابحث عنها بالاسم واللفظ والاشتقاق والتشابه.</p>`;
+  d.symbols.forEach(s=>{h+=`<div class="ev"><div class="k">«${esc(s.word)}»</div>${s.items.map(i=>`<div style="margin-top:6px">${i.key?`<b>${esc(i.key)}:</b> `:''}${esc(i.body)}<div class="s">${esc(i.sec)}</div></div>`).join('')}</div>`});
+  if(d.numbers.length){
+    h+=`<h3>٤. الأعداد (تُستعمل أخيراً وتُطرح أسئلةً)</h3>`;
+    d.numbers.forEach(n=>{h+=`<div class="ev"><div class="k">${esc(n.n)}</div>${n.row?`<div>${esc(n.row.meaning)}</div>${n.row.evidence?`<div class="s">${esc(n.row.evidence)}</div>`:''}`:''}${n.ops.map(o=>`<div class="s">${esc(o)}</div>`).join('')}</div>`});
+  }
+  h+=`<h3>٥. شرط التماسك</h3><div class="muted">لا يُقبل تعبير إلا إذا اجتمعت الرموز كلها في قصة واحدة تطابق حال الرائي. وإذا بقي رمز خارج القصة يُعاد التحليل.</div>`;
+  h+=`</details>`;
+  h+=`<div class="row" style="margin-top:12px"><button class="btn ghost" id="copyLocal">نسخ ملف التحليل</button>${WORKER_URL||SAMPLE||settings.key||GEMINI_KEY||settings.gkey?'<button class="btn" id="toAI">أكمل بالتعبير بالذكاء الاصطناعي</button>':''}</div>`;
+  return h+`</div>`;
+}
+function localSummary(d){
+  const qa=cur.ui.find(u=>u.local);const why=[];let screened=false;
+  const mainW=cur.localMain||(d.quran[0]&&d.quran[0].word)||(d.symbols[0]&&d.symbols[0].word)||'';
+  const q=d.quran.find(x=>x.word===mainW)||d.quran.find(x=>x.r.exact_form_occurrences===1);
+  const s=d.symbols.find(x=>x.word===mainW)||d.symbols[0];
+  if(qa)qa.data.questions.forEach(qq=>{
+    const a=(qa.answers[qq.id]||'').trim();if(!a||!qq.hint)return;
+    const [cond,txt]=[qq.hint.split(':')[0],qq.hint.slice(qq.hint.indexOf(':')+1)];
+    if((cond==='yes'&&/^نعم/.test(a))||(cond==='any'&&a&&!/^لا/.test(a))){why.push(txt+(a.includes('، ')?' ('+a.split('، ').slice(1).join('، ')+')':''));if(qq.kind==='screen')screened=true}
+  });
+  let final='';
+  if(d.surahs&&d.surahs.length&&!screened){const s0=d.surahs[0];why.unshift(`ورد في الرؤيا اسم سورة ${s0.name}، فيُشتق من اسمها${s0.hint?' ('+s0.hint+')':''} ويُنظر في محتواها.`)}
+  const s0=d.surahs&&d.surahs[0];
+  if(s0&&!screened)final=`لعل في الرؤيا إشارة من اسم سورة ${s0.name}${s0.hint?': '+s0.hint:''}، أو من محتواها${mainW&&arNorm(mainW).replace(/^ال/,'')!==arNorm(s0.name).replace(/^ال/,'')?`، ومعها «${mainW}»`:''}.`;
+  else if(screened)final=`لعل أكثر الرؤيا حديث نفس من أمر «${mainW}» الذي يشغلك، ولا يُعبَّر منها إلا ما زاد عليه.`;
+  else{
+    final=mainW?`لعل الرؤيا تدور حول «${mainW}»`:'لم يتضح رمز رئيسي';
+    const it=s&&s.items[0];let meaning='';
+    if(it){let b=it.body.replace(/\s+/g,' ').trim();if(b.length>110)b=b.slice(0,b.lastIndexOf(' ',110))+'…';meaning=(it.key?it.key+': ':'')+b}
+    if(q&&q.r.results[0])final+=`، ومثلها في القرآن قوله تعالى: ${q.r.results.find(v=>v.exact)?.text||q.r.results[0].text} (${(q.r.results.find(v=>v.exact)||q.r.results[0]).ref})`;
+    if(meaning)final+=`. ومن معانيه في المنهج (${meaning})`;
+    final+='.';
+  }
+  if(q&&q.r.exact_form_occurrences===1)why.unshift(`«${q.word}» ورد في القرآن مرة واحدة، فهو مفتاح يُرجع فيه إلى سياق سورته.`);
+  if(d.screening.length&&!screened)why.push(d.screening[0]);
+  return {final,why:why.slice(0,4)};
+}
+function localText(d){
+  let t=`الرؤيا: ${cur.dream}\n\n`;
+  const qa=cur.ui.find(u=>u.local);if(qa)t+='الأسئلة والإجابات:\n'+qa.data.questions.map(q=>`- ${q.text} ${qa.answers[q.id]||'—'}`).join('\n')+'\n\n';
+  d.quran.forEach(q=>t+=`«${q.word}»: ${q.r.exact_form_occurrences} مرة. ${q.r.results.slice(0,2).map(v=>v.text+' ('+v.ref+')').join(' | ')}\n`);
+  d.symbols.forEach(s=>t+=`\n«${s.word}»: ${s.items.map(i=>(i.key?i.key+': ':'')+i.body).join(' / ')}`);
+  d.numbers.forEach(n=>t+=`\n${n.n}: ${n.row?n.row.meaning:''} ${n.ops.join('، ')}`);
+  return t;
+}
+
+// ===================== session flow =====================
+function profileText(p){
+  const L=[['الاسم',p.name],['الجنس',p.gender],['العمر',p.age],['الحالة الاجتماعية',p.marital],['الأبناء',p.kids],['المهنة',p.job],['البلد والإقامة',p.country],['الحالة الدينية',p.religion],['الحالة الصحية والنفسية',p.health],['ما يشغله',p.concern],['تاريخ الرؤيا',p.date],['وقت الرؤيا',p.time]];
+  return L.filter(x=>x[1]).map(x=>'- '+x[0]+': '+x[1]).join('\n')||'- لم يذكر بيانات';
+}
+function firstPrompt(extraQA){
+  const today=new Date().toLocaleDateString('ar-SA-u-ca-gregory',{year:'numeric',month:'long',day:'numeric'});
+  return `بيانات الرائي:\n${profileText(cur.profile)}\n\nنص الرؤيا بألفاظ الرائي:\n«${cur.dream}»\n${cur.extra?'\nملاحظات الرائي: '+cur.extra+'\n':''}${extraQA?'\nإجابات سابقة للرائي:\n'+extraQA+'\n':''}\nتاريخ اليوم: ${today}.\nهذه بداية الجلسة. حلّل الرؤيا داخلياً بخطوات المنهج (واستعمل أدوات المصحف للبحث عن ألفاظ الرموز)، ثم أرسل أسئلة الجولة الأولى فقط (مرحلة الأسئلة). أقصى عدد للجولات: ${settings.rounds}.`;
+}
+async function start(){
+  const g=id=>$('#'+id).value.trim();
+  const dream=g('f_dream');const err=$('#startErr');err.innerHTML='';
+  if(dream.length<10){err.innerHTML='<div class="err">اكتب نص الرؤيا كاملاً أولاً.</div>';$('#f_dream').focus();return}
+  const mode=settings.mode;
+  if(mode==='paid'){
+    if(!WORKER_URL){err.innerHTML='<div class="err">خدمة الدفع غير مفعّلة بعد. استعمل التحليل المباشر.</div>';return}
+    if(!settings.code){openBuy();return}
+    const c=await refreshBalance();if(c===0){openBuy();return}
+  }
+  if(mode==='gemini'&&!(settings.gkey||GEMINI_KEY||(CONFIG&&CONFIG.gemini))){err.innerHTML='<div class="err">لم يُضبط مفتاح Gemini بعد.</div>';return}
+  if(mode==='sub'&&!SAMPLE){err.innerHTML='<div class="err">هذا الخيار يعمل فقط داخل claude.ai.</div>';return}
+  const p={name:g('f_name'),gender:g('f_gender'),age:g('f_age'),marital:g('f_marital'),kids:g('f_kids'),job:g('f_job'),country:g('f_country'),religion:g('f_religion'),health:g('f_health'),concern:g('f_concern'),date:g('f_date'),time:g('f_time')};
+  cur={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:new Date().toISOString(),mode,profile:p,dream,extra:g('f_extra'),messages:[],ui:[],rounds:0,status:'asking',private:$('#f_private').checked};
+  if(!cur.private)sessions.unshift(cur);save();
+  $('#intake').classList.add('hidden');$('#session').classList.remove('hidden');
+  if(mode==='local')localStart();
+  else if(mode==='gemini'){cur.busy=true;cur.statusText='يبحث في المصحف عن ألفاظ الرؤيا…';renderSession();await quranLoad();cur.busy=false;ask(firstPrompt()+quranBrief())}
+  else ask(firstPrompt());
+}
+function submitAnswers(i,force){
+  const u=cur.ui[i];u.done=true;
+  if(u.local){localAnalyze();return}
+  const lines=u.data.questions.map((q,k)=>`س${k+1}: ${q.text}\nج: ${(u.answers[q.id]||'').trim()||'(لم يُجب)'}`);
+  const left=settings.rounds-cur.rounds;
+  const tail=(force||left<=0)?'انتهت جولات الأسئلة أو طلب الرائي التعبير الآن. أعطِ التعبير الآن (مرحلة التعبير) بما توفر بلا أي سؤال، واذكر الاحتمال الآخر إن لم يتحدد واحد.'
+    :`الجولات المتبقية: ${left}. إن بقي عندك سؤال حاسم فاسأله الآن في جولة جديدة (مرحلة الأسئلة) مبنية على هذه الإجابات. وإن لم يبق عندك أي سؤال واتضح التعبير فأعطه (مرحلة التعبير) بلا أي سؤال فيه.`;
+  ask(`إجابات الرائي على الجولة ${cur.rounds}:\n${lines.join('\n\n')}\n\n${tail}`);
+}
+function continueWithAI(){
+  const avail=modes().filter(m=>m.id!=='local');
+  const target=avail.find(m=>m.id===(settings.mode!=='local'?settings.mode:''))||avail[0];
+  if(!target)return;
+  if(target.id==='paid'&&(!settings.code)){openBuy();return}
+  const qa=cur.ui.find(u=>u.local);
+  const extra=qa?qa.data.questions.map(q=>`- ${q.text} ${qa.answers[q.id]||'—'}`).join('\n'):'';
+  const old=cur;
+  cur={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:new Date().toISOString(),mode:target.id,profile:old.profile,dream:old.dream,extra:old.extra,messages:[],ui:[],rounds:0,status:'asking',private:old.private};
+  if(!cur.private)sessions.unshift(cur);save();renderSession();ask(firstPrompt(extra)+(cur.mode==='gemini'?quranBrief():''));
+}
+
+// ===================== rendering =====================
+function renderSession(){
+  if(!cur)return;
+  const el=$('#session');const p=cur.profile;
+  const modeName={gemini:'ذكاء اصطناعي مجاني',local:'تحليل مباشر',paid:'ذكاء اصطناعي',sub:'اشتراك Claude',key:'مفتاح خاص'}[cur.mode]||'';
+  const chips=[modeName,p.gender,p.age&&('العمر '+p.age),p.marital,p.job].filter(Boolean).map(c=>`<span class="chip">${esc(c)}</span>`).join('');
+  let h=`<div class="card"><h2>الرؤيا</h2><div>${chips}</div><div class="dream" style="margin-top:8px">${esc(cur.dream)}</div></div>`;
+  cur.ui.forEach((u,i)=>{
+    if(u.type==='questions')h+=renderQuestions(u,i);
+    else if(u.type==='interp')h+=renderInterp(u.data);
+    else if(u.type==='local')h+=renderLocal(u.data);
+    else if(u.type==='note')h+=`<div class="card"><h2>إضافة من الرائي</h2><div>${esc(u.text)}</div></div>`;
+  });
+  if(cur.busy)h+=`<div class="card"><div class="loading"><span class="dots"><span></span><span></span><span></span></span><span id="busyText">${esc(cur.statusText||(cur.rounds?'يدرس إجاباتك…':'يحلل الرؤيا ويبحث عن المثل المضروب…'))}</span></div></div>`;
+  if(cur.error){h+=`<div class="err">${esc(cur.error)}</div><div class="row"><button class="btn small" id="retryBtn">إعادة المحاولة</button>${cur.needBuy?'<button class="btn small" id="buyBtn3">شراء رصيد</button>':''}</div>`}
+  if(cur.status==='done'&&!cur.busy&&cur.mode!=='local'){
+    h+=`<div class="card"><h2>تصحيح أو معلومة جديدة</h2><p class="muted" style="margin:0">إن لم يطابق التعبير حالك، أو تذكرت تفصيلاً، اكتبه هنا ليعيد النظر.</p><textarea id="noteBox" style="min-height:90px" placeholder="مثال: ليس عندي خلاف مع والديّ، لكن عندي نزاع مع أخي على ميراث"></textarea><button class="btn" id="noteBtn">أعد النظر</button></div>`;
+  }
+  h+=`<div class="row"><button class="btn ghost" id="delBtn">${cur.private?'غير محفوظة في السجل':'حذف هذه الرؤيا'}</button></div>`;
+  h+=`<div class="row"><button class="btn ghost" id="newBtn">رؤيا جديدة</button>${cur.status==='done'&&cur.mode!=='local'?'<button class="btn ghost" id="copyBtn">نسخ التعبير</button>':''}</div>`;
+  el.innerHTML=h;
+  el.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    const i=+b.dataset.i,qid=b.dataset.q;const u=cur.ui[i];
+    const inp=el.querySelector(`input[data-i="${i}"][data-q="${qid}"]`);
+    u.answers[qid]=b.dataset.v+(inp&&inp.value.trim()?'، '+inp.value.trim():'');
+    b.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));
+  });
+  el.querySelectorAll('.q input').forEach(inp=>inp.oninput=()=>{
+    const u=cur.ui[+inp.dataset.i];const qid=inp.dataset.q;const sel=inp.parentElement.querySelector('.opt.on');
+    const v=inp.value.trim();u.answers[qid]=sel?(sel.dataset.v+(v?'، '+v:'')):v;
+  });
+  el.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>submitAnswers(+b.dataset.send,b.dataset.force==='1'));
+  const on=(id,f)=>{const x=$('#'+id);if(x)x.onclick=f};
+  on('retryBtn',()=>{cur.needBuy=false;ask(cur.retry)});
+  on('buyBtn3',openBuy);
+  on('noteBtn',()=>{const t=$('#noteBox').value.trim();if(!t)return;cur.ui.push({type:'note',text:t});cur.status='asking';
+    ask(`معلومة جديدة أو تصحيح من الرائي بعد سماع التعبير:\n«${t}»\n\nأعد النظر بالمنهج. إن احتجت سؤالاً حاسماً فاسأله (مرحلة الأسئلة)، وإلا فأعطِ التعبير المحدّث (مرحلة التعبير) بلا أي سؤال فيه.`)});
+  on('newBtn',newDream);on('delBtn',e=>{if(cur.private)return;confirmThen(e.currentTarget,()=>deleteSession(cur.id))});on('copyBtn',copyInterp);on('toAI',continueWithAI);
+  on('copyLocal',()=>{const l=[...cur.ui].reverse().find(u=>u.type==='local');copyText(localText(l.data),'copyLocal')});
+}
+function renderQuestions(u,i){
+  const d=u.data;
+  let h=`<div class="card ${u.done?'answered':''}"><h2>${u.done?'أسئلة':'أسئلة — أجب لتتضح الرؤيا'}</h2>`;
+  if(d.intro&&!u.done)h+=`<p class="muted" style="margin-top:0">${esc(d.intro)}</p>`;
+  d.questions.forEach(q=>{
+    h+=`<div class="q">${q.about?`<span class="chip">${esc(q.about)}</span>`:''}<div class="qt">${esc(q.text)}</div>`;
+    if(u.done)h+=`<div class="qa">${esc(u.answers[q.id]||'(لم يُجب)')}</div>`;
+    else{
+      if(q.options&&q.options.length)h+=`<div class="opts">${q.options.map(o=>`<button class="opt ${(u.answers[q.id]||'').split('، ')[0]===o?'on':''}" data-i="${i}" data-q="${esc(q.id)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
+      h+=`<input data-i="${i}" data-q="${esc(q.id)}" placeholder="${q.options&&q.options.length?'تفصيل إضافي (اختياري)':'اكتب إجابتك'}">`;
+    }
+    h+=`</div>`;
+  });
+  if(!u.done&&!cur.busy){
+    h+=`<div class="row"><button class="btn" data-send="${i}">${u.local?'اعرض التحليل':'إرسال الإجابات'}</button></div>`;
+    if(!u.local)h+=`<button class="btn ghost small" data-send="${i}" data-force="1">أعطني التعبير الآن بما عندك</button>`;
+  }
+  if(settings.debug&&d.analysis)h+=`<details><summary>التحليل الداخلي (وضع المعبّر)</summary><pre>${esc(fmtAnalysis(d.analysis))}</pre></details>`;
+  return h+`</div>`;
+}
+function fmtAnalysis(a){
+  const N={screening:'الفرز',main_symbol:'الرمز الرئيسي',parables:'المثل المضروب',keys:'المفاتيح',surah_context:'سياق السورة',hypotheses:'الفرضيات',numbers:'الأعداد',why_these_questions:'سبب الأسئلة',coherence:'التماسك'};
+  return Object.entries(a).map(([k,v])=>(N[k]||k)+': '+(Array.isArray(v)?v.join(' | '):v)).join('\n\n');
+}
+function lkClass(l){l=l||'';return /مرج|واضح|عال/.test(l)?'hi':/ضعي/.test(l)?'lo':'mid'}
+function renderInterp(d){
+  const det=d.details||{};
+  const final=d.final||d.summary||'';
+  const why=d.why||[];
+  const alts=d.alternatives||((d.interpretations||[]).slice(1).map(x=>({meaning:x.meaning||x.title,why:x.explanation})));
+  const parable=det.parable||d.parable;const symbols=det.symbols||d.symbols||[];
+  let h=`<div class="card interp"><h2>التعبير</h2>`;
+  if(d.status)h+=`<span class="chip">${esc(d.status)}</span>`;
+  h+=`<p style="font-size:18px;font-weight:700;line-height:1.9;margin:10px 0">${esc(final)}</p>`;
+  if(why.length)h+=`<h3>لماذا؟</h3><ul style="margin:0;padding-inline-start:20px">${why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`;
+  if(alts&&alts.length)h+=`<h3>احتمال آخر</h3>${alts.map(a=>`<div class="alt" style="padding:10px"><div>${esc(a.meaning)}</div>${a.why?`<div class="muted" style="font-size:13px">${esc(a.why)}</div>`:''}</div>`).join('')}`;
+  if(d.advice)h+=`<h3>نصيحة</h3><div>${esc(d.advice)}</div>`;
+  if(ONLY_PAID){
+    const sy=symbols.filter(s=>s&&s.symbol&&s.meaning);
+    if(sy.length)h+=`<h3>دلالات الرموز</h3><ul style="margin:0;padding-inline-start:20px">${sy.map(s=>{let m=String(s.meaning).trim();if(!/^(قد|لعل|ربما|يحتمل)/.test(m))m='قد يشير إلى '+m;return `<li><b>${esc(s.symbol)}</b>: ${esc(m)}</li>`}).join('')}</ul>`;
+    const vf=det.verify||d.verify;if(vf)h+=`<h3>ما يؤكد التعبير</h3><div>${esc(vf)}</div>`;
+    return h+`<p class="muted" style="margin-top:14px">التعبير ظنّ يخطئ ويصيب، والدليل على صحته الوقوع.</p></div>`;
+  }
+  const hasDet=(parable&&parable.text)||symbols.length||det.timing||det.verify||d.timing||d.verify;
+  if(hasDet){
+    h+=`<details><summary>تفاصيل التحليل</summary>`;
+    if(det.main_symbol||d.main_symbol)h+=`<h3>الرمز الرئيسي</h3><div>${esc(det.main_symbol||d.main_symbol)}</div>`;
+    if(parable&&parable.text)h+=`<h3>المثل المضروب</h3><div class="verse">${esc(parable.text)}${parable.ref?`<div class="muted" style="font-family:Tajawal">${esc(parable.ref)}</div>`:''}</div>${parable.why?`<div>${esc(parable.why)}</div>`:''}`;
+    if(symbols.length)h+=`<h3>الرموز</h3><table><tr><th>الرمز</th><th>الدلالة</th><th>الدليل</th></tr>${symbols.map(s=>`<tr><td>${esc(s.symbol)}</td><td>${esc(s.meaning)}</td><td><span class="chip">${esc(s.method||'')}</span> ${esc(s.evidence||'')}</td></tr>`).join('')}</table>`;
+    if(det.timing||d.timing)h+=`<h3>الوقت</h3><div>${esc(det.timing||d.timing)}</div>`;
+    if(det.verify||d.verify)h+=`<h3>ما يؤكده أو ينفيه</h3><div>${esc(det.verify||d.verify)}</div>`;
+    h+=`</details>`;
+  }
+  if(settings.debug&&d.analysis)h+=`<details><summary>التحليل الداخلي (وضع المعبّر)</summary><pre>${esc(fmtAnalysis(d.analysis))}</pre></details>`;
+  return h+`<p class="muted" style="margin-top:14px">التعبير ظنّ يخطئ ويصيب، والدليل على صحته الوقوع.</p></div>`;
+}
+function copyText(t,btnId){
+  const b=$('#'+btnId);const old=b?b.textContent:'';
+  (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>{if(b)b.textContent='تم النسخ ✓'},()=>{if(b)b.textContent='تعذّر النسخ'});
+  setTimeout(()=>{if(b)b.textContent=old},2500);
+}
+function copyInterp(){
+  const last=[...cur.ui].reverse().find(u=>u.type==='interp');if(!last)return;const d=last.data;
+  let x=`الرؤيا: ${cur.dream}\n\nالتعبير: ${d.final||d.summary||''}\n`;
+  if((d.why||[]).length)x+='\nلماذا:\n'+d.why.map(w=>'- '+w).join('\n')+'\n';
+  (d.alternatives||[]).forEach(a=>x+=`\nاحتمال آخر: ${a.meaning}${a.why?' ('+a.why+')':''}`);
+  if(d.advice)x+=`\n\nنصيحة: ${d.advice}`;
+  if(ONLY_PAID){const sy=((d.details||{}).symbols||d.symbols||[]).filter(s=>s&&s.symbol&&s.meaning);if(sy.length)x+='\n\nدلالات الرموز:\n'+sy.map(s=>'- '+s.symbol+': '+s.meaning).join('\n');const vf=(d.details||{}).verify||d.verify;if(vf)x+='\n\nما يؤكد التعبير: '+vf}
+  copyText(x+'\n\n— معبّر','copyBtn');
+}
+function newDream(){cur=null;$('#session').classList.add('hidden');$('#session').innerHTML='';$('#intake').classList.remove('hidden');$('#f_dream').value='';$('#f_extra').value='';renderModes();window.scrollTo({top:0,behavior:'smooth'})}
+function save(){
+  if(cur&&!cur.deleted&&!cur.private){sessions=sessions.map(s=>s.id===cur.id?cur:s);if(!sessions.find(s=>s.id===cur.id))sessions.unshift(cur);LS.set('muabbir_profile',cur.profile)}
+  sessions=sessions.slice(0,60);
+  LS.set('muabbir_sessions2',sessions.map(s=>Object.assign({},s,{busy:false})));
+}
+function renderHist(){
+  const el=$('#histList');
+  if(!sessions.length){el.innerHTML='<p class="muted">لا توجد رؤى محفوظة بعد.</p>';return}
+  el.innerHTML=sessions.map((s,i)=>`<div class="hist-item" data-i="${i}"><div class="d">${esc(s.dream)}</div><div class="muted">${new Date(s.created).toLocaleDateString('ar-SA-u-ca-gregory')} · ${s.mode==='local'?'مباشر':'ذكاء اصطناعي'}</div><button class="opt" data-del="${i}" title="حذف" style="padding:2px 10px">✕</button></div>`).join('')+'<button class="btn ghost small" id="wipeHist">مسح كل السجل</button>';
+  el.querySelectorAll('[data-del]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const s=sessions[+b.dataset.del];deleteSession(s.id);renderHist()});
+  $('#wipeHist').onclick=e=>confirmThen(e.currentTarget,()=>{wipeAll();renderHist()});
+  el.querySelectorAll('.hist-item').forEach(it=>it.onclick=ev=>{if(ev.target.closest('[data-del]'))return;cur=sessions[+it.dataset.i];cur.busy=false;goTab('new');$('#intake').classList.add('hidden');$('#session').classList.remove('hidden');renderSession()});
+}
+function deleteSession(id){
+  const s=sessions.find(x=>x.id===id);if(s)s.deleted=true;
+  if(cur&&cur.id===id){cur.deleted=true;newDream()}
+  sessions=sessions.filter(x=>x.id!==id);
+  LS.set('muabbir_sessions2',sessions.map(x=>Object.assign({},x,{busy:false})));
+}
+function wipeAll(){
+  sessions.forEach(s=>s.deleted=true);if(cur)cur.deleted=true;sessions=[];
+  ['muabbir_sessions2','muabbir_sessions','muabbir_profile','muabbir_resume'].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  ['f_name','f_gender','f_age','f_marital','f_kids','f_job','f_country','f_religion','f_health','f_concern','f_time','f_dream','f_extra'].forEach(id=>{const el=$('#'+id);if(el)el.value=''});
+  if(cur)newDream();cur=null;
+}
+function confirmThen(b,fn){
+  if(b.dataset.c!=='1'){b.dataset.c='1';b._t=b.textContent;b.textContent='اضغط مرة أخرى للتأكيد';setTimeout(()=>{if(b.dataset.c==='1'){b.dataset.c='';b.textContent=b._t}},4000);return}
+  b.dataset.c='';fn();b.textContent='تم المسح ✓';setTimeout(()=>{b.textContent=b._t},2500);
+}
+function scrollEnd(){setTimeout(()=>window.scrollTo({top:document.body.scrollHeight,behavior:'smooth'}),60)}
+
+// ===================== tabs & settings =====================
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+  document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+  ['new','hist','set'].forEach(t=>$('#tab-'+t).classList.toggle('hidden',t!==b.dataset.tab));
+  if(b.dataset.tab==='hist')renderHist();
+  if(b.dataset.tab==='set')$('#qStatus').textContent=Q.ready?('✓ نص المصحف محمّل: '+Q.verses.length+' آية'):(Q.error||'نص المصحف يُحمّل عند الحاجة');
+  window.scrollTo({top:0,behavior:'smooth'});
+});
+function goTab(t){document.querySelector(`nav button[data-tab="${t}"]`).click()}
+$('#s_gkey').value=settings.gkey||'';$('#s_gmodel').value=settings.gmodel||'';$('#s_code').value=settings.code;$('#s_key').value=settings.key;$('#s_model').value=settings.model;$('#s_debug').checked=settings.debug;$('#s_rounds').value=String(settings.rounds);
+$('#saveSet').onclick=()=>{settings.key=$('#s_key').value.trim();settings.model=$('#s_model').value;settings.gkey=$('#s_gkey').value.trim();settings.gmodel=$('#s_gmodel').value.trim();settings.debug=$('#s_debug').checked;settings.rounds=+$('#s_rounds').value;
+  const c=$('#s_code').value.trim().toUpperCase();if(c)settings.code=c;saveSettings();renderModes();$('#setMsg').innerHTML='<p class="note">تم الحفظ.</p>';if(cur)renderSession()};
+$('#checkCode').onclick=async()=>{
+  const c=$('#s_code').value.trim().toUpperCase();if(!c)return;
+  if(!WORKER_URL){$('#codeMsg').innerHTML='<div class="err">خدمة الدفع غير مفعّلة بعد.</div>';return}
+  try{const d=await W('/balance',{code:c});settings.code=c;saveSettings();renderModes();$('#codeMsg').innerHTML=`<p class="note">✓ الرصيد: ${d.credits} رؤيا</p>`}
+  catch(e){$('#codeMsg').innerHTML='<div class="err">'+esc(e.message)+'</div>'}
+};
+$('#buyBtn2').onclick=openBuy;
+$('#qFile').onchange=async e=>{
+  const f=e.target.files[0];if(!f)return;const txt=await f.text();
+  const ok=quranFromText(txt);
+  $('#qStatus').textContent=ok?('✓ تم تحميل المصحف من الملف: '+Q.verses.length+' آية'):'الملف غير مفهوم. استعمل صيغة Tanzil (سورة|آية|نص).';
+  if(ok){try{localStorage.setItem('muabbir_quran_txt',txt)}catch(_){ $('#qStatus').textContent+=' (لم يُحفظ في الجهاز لكبر حجمه، سيعمل في هذه الجلسة)'}}
+};
+$('#clearAll').onclick=e=>confirmThen(e.currentTarget,()=>{wipeAll();renderHist()});
+$('#wipeTop').onclick=e=>confirmThen(e.currentTarget,()=>{wipeAll();$('#wipeMsg').innerHTML='<p class="note">تم مسح كل الرؤى والبيانات من هذا الجهاز.</p>';setTimeout(()=>$('#wipeMsg').innerHTML='',4000)});
+$('#startBtn').onclick=start;
+
+// init
+const pp=LS.get('muabbir_profile',null);
+if(pp){const map={name:'f_name',gender:'f_gender',age:'f_age',marital:'f_marital',kids:'f_kids',job:'f_job',country:'f_country',religion:'f_religion',health:'f_health',concern:'f_concern',time:'f_time'};for(const k in map)if(pp[k])$('#'+map[k]).value=pp[k]}
+{const d=new Date();$('#f_date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+if((GEMINI_KEY||settings.gkey)&&!(window.claude&&window.claude.use)&&!LS.get('muabbir_gem_set',false)){settings.mode='gemini';LS.set('muabbir_gem_set',true);saveSettings()}
+renderModes();loadConfig();handlePaymentReturn();
+function initSample(tries){
+  if(!(window.claude&&window.claude.use)){if(tries<6){setTimeout(()=>initSample(tries+1),500);return}SUBSTATE='outside';renderModes();return}
+  window.claude.use('sample').then(s=>{
+    if(s){SAMPLE=s;SUBSTATE='ok';if(!LS.get('muabbir_sub_set',false)){settings.mode='sub';LS.set('muabbir_sub_set',true);saveSettings()}}
+    else SUBSTATE='unavailable';
+    renderModes();
+  }).catch(()=>{SUBSTATE='unavailable';renderModes()});
+}
+initSample(0);
+}
+</script>
+</body>
+</html>
