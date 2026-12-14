@@ -79,6 +79,15 @@ details pre{white-space:pre-wrap;font-family:inherit;font-size:13px;color:var(--
 .switch{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0}
 .switch input{width:auto;transform:scale(1.3)}
 footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
+.microw{display:flex;align-items:center;gap:10px;margin:8px 0 4px;flex-wrap:wrap}
+.mic{width:auto;border:1px solid var(--gold2);background:var(--card2);color:var(--gold);border-radius:999px;padding:8px 14px;font:inherit;font-size:15px;cursor:pointer}
+.mic.mini{padding:6px 10px;flex:0 0 auto}
+.mic.rec{background:#b3261e;color:#fff;border-color:#b3261e;animation:micpulse 1.2s infinite}
+@keyframes micpulse{0%,100%{opacity:1}50%{opacity:.65}}
+.micnote{font-size:13px}
+.ansrow{display:flex;gap:8px;align-items:center}
+.ansrow input{flex:1;min-width:0;width:auto}
+.miclive{font-size:14px;color:var(--gold);margin:4px 0 8px}
 </style>
 
 <style>
@@ -147,6 +156,7 @@ a{color:var(--teal)}
       <h2 style="margin-top:20px">نص الرؤيا</h2>
       <p class="muted" style="margin:0">اكتبها بألفاظك كما رأيتها: الأشخاص، الألوان، الأعداد، الأماكن، الكلام، وما شعرت به.</p>
       <textarea id="f_dream" placeholder="رأيت أنني…"></textarea>
+      <div class="microw"><button type="button" class="mic" data-for="f_dream">🎤 اكتب بصوتك</button><span class="muted micnote">اضغط وتكلّم، ثم اضغط مرة أخرى للإيقاف</span></div>
       <label>ملاحظات إضافية (اختياري)</label><input id="f_extra" placeholder="هل تكررت؟ هل استيقظت فزعاً؟ هل كنت تفكر في الأمر قبل النوم؟">
 
       <h2 style="margin-top:20px">طريقة التحليل</h2>
@@ -336,6 +346,65 @@ async function runQuranTool(name,input){
 const SHIHAB_PAGES=null;
 
 const $=s=>document.querySelector(s);
+// ===== الكتابة بالصوت =====
+const SRcls=window.SpeechRecognition||window.webkitSpeechRecognition;
+let micRec=null,DICT=null,dictT=null;
+const micBlocked=()=>LS.get('muabbir_mic_blocked',false);
+function micMarkBlocked(){LS.set('muabbir_mic_blocked',true);micLabels()}
+function micLabels(){document.querySelectorAll('.mic').forEach(b=>{if(b.classList.contains('rec'))return;
+  if(!DICT&&(micBlocked()||!SRcls)){b.textContent=b.classList.contains('mini')?'⌨️🎤':'🎤 من لوحة المفاتيح';b.title='اضغط ثم استخدم زر الميكروفون في لوحة المفاتيح'}
+  else{b.textContent=b.classList.contains('mini')?'🎤':'🎤 اكتب بصوتك';b.title='اكتب بصوتك'}});
+  document.querySelectorAll('.micnote').forEach(n=>n.textContent=(!DICT&&(micBlocked()||!SRcls))?'اضغط الزر ثم زر الميكروفون 🎤 في لوحة مفاتيح جوالك':'اضغط وتكلّم، ثم اضغط مرة أخرى للإيقاف')}
+function micKeyboard(el){el.focus();try{el.setSelectionRange(el.value.length,el.value.length)}catch(e){}}
+function micSet(btn,on){btn.classList.toggle('rec',on);if(on)btn.textContent=btn.classList.contains('mini')?'⏹':'⏹ إيقاف';else{micLabels()}}
+// إملاء Claude الرسمي (يعمل في Claude على الحاسوب)
+if(window.claude&&claude.use){claude.use('dictation').then(d=>{if(!d)return;DICT=d;micLabels();
+  d.onPartial(({text})=>{if(dictT)dictT.show(text)});
+  d.onFinal(({text})=>{if(dictT)dictT.add(text)});
+  d.onState(({state,reason})=>{if(!dictT)return;micSet(dictT.btn,state!=='idle');if(state==='idle'){dictT.show('');
+    if(reason==='not_granted'||reason==='unavailable'){DICT=null;micLabels()}dictT=null}});
+}).catch(()=>{})}
+function micToggle(btn,el){
+  if(DICT){
+    if(DICT.active()){DICT.stop();return}
+    const base=()=>el.value;let fin=el.value;
+    dictT={btn,el,show:t=>{el.value=fin+(t?((fin&&!/\s$/.test(fin)?' ':'')+t):'');el.dispatchEvent(new Event('input',{bubbles:true}))},
+      add:t=>{fin=(fin?fin:'')+(fin?t:t.replace(/^\s+/,''));el.value=fin;el.dispatchEvent(new Event('input',{bubbles:true}))}};
+    DICT.start({language:'ar'}).catch(e=>{const c=e&&e.code;if(c==='unavailable'){DICT.start().catch(()=>{DICT=null;micLabels();micKeyboard(el)})}
+      else if(c==='not_granted'){DICT=null;micLabels();micKeyboard(el)}});
+    return;
+  }
+  if(micRec){micRec.want=false;const r0=micRec;try{r0.stop()}catch(e){}
+    setTimeout(()=>{if(micRec===r0){try{r0.abort()}catch(e){}micFinish(r0)}},1200);micSet(btn,false);micNote(el,'');return}
+  if(!SRcls||micBlocked()){micKeyboard(el);return}
+  const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  const base=el.value?el.value.replace(/\s*$/,' '):'';let fin='';
+  const sess={want:true,heard:false,btn,el};
+  const run=()=>{
+    const r=new SRcls();r.lang='ar-SA';r.continuous=!(iOS||/Android/i.test(navigator.userAgent));r.interimResults=true;
+    Object.assign(r,{want:sess.want});micRec=r;r.sess=sess;
+    r.onaudiostart=()=>{micNote(el,'🔴 أسمعك… تكلّم الآن')};
+    r.onresult=e=>{sess.heard=true;let tmp='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=t.trim()+' ';else tmp+=t}
+      el.value=base+fin+tmp;el.dispatchEvent(new Event('input',{bubbles:true}));micNote(el,'🔴 أسمعك… اضغط «إيقاف» عند الانتهاء')};
+    r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){sess.want=false;r.want=false;micMarkBlocked();micKeyboard(el);micNote(el,'لم يُسمح بالميكروفون هنا. استخدم زر 🎤 في لوحة المفاتيح.')}};
+    r.onend=()=>{if(micRec!==r)return;
+      if(sess.want&&r.want!==false){try{run();return}catch(e){}}
+      micFinish(r)};
+    r.start();
+  };
+  try{run();micSet(btn,true);micNote(el,'⏳ جارٍ تشغيل الميكروفون…')}catch(err){micRec=null;micMarkBlocked();micKeyboard(el);return}
+  setTimeout(()=>{if(micRec&&micRec.sess===sess&&!sess.heard){micNote(el,'لا أسمع شيئاً بعد. تكلّم بصوت واضح، أو اضغط «إيقاف» واستخدم زر 🎤 في لوحة المفاتيح.')}},7000);
+}
+function micFinish(r){const s=r.sess||{};if(micRec===r)micRec=null;if(s.btn)micSet(s.btn,false);
+  if(s.el){s.el.value=s.el.value.replace(/\s+$/,'');s.el.dispatchEvent(new Event('input',{bubbles:true}));micNote(s.el,'')}}
+function micNote(el,t){let n=el._mn;
+  if(!n||!n.isConnected){n=document.createElement('div');n.className='miclive';const row=el.parentElement.querySelector('.microw')||el.closest('.ansrow');(row||el).insertAdjacentElement('afterend',n);el._mn=n}
+  n.textContent=t;n.style.display=t?'block':'none'}
+document.addEventListener('click',e=>{const b=e.target.closest('.mic');if(!b)return;e.preventDefault();
+  const el=b.dataset.for?document.getElementById(b.dataset.for):b.parentElement.querySelector('input,textarea');if(el)micToggle(b,el)});
+new MutationObserver(()=>{if(document.querySelector('.mic:not([data-l])')){document.querySelectorAll('.mic').forEach(b=>b.dataset.l=1);micLabels()}}).observe(document.body,{childList:true,subtree:true});
+setTimeout(micLabels,0);
+
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const LS={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
 const settings=Object.assign({mode:'local',code:'',key:'',model:'claude-sonnet-5-5',debug:false,rounds:6},LS.get('muabbir_settings2',{}));if(settings.rounds<4)settings.rounds=6;
@@ -903,7 +972,7 @@ function renderSession(){
   if(cur.busy)h+=`<div class="card"><div class="loading"><span class="dots"><span></span><span></span><span></span></span><span id="busyText">${esc(cur.statusText||(cur.rounds?'يدرس إجاباتك…':'يحلل الرؤيا ويبحث عن المثل المضروب…'))}</span></div></div>`;
   if(cur.error){h+=`<div class="err">${esc(cur.error)}</div><div class="row"><button class="btn small" id="retryBtn">إعادة المحاولة</button>${cur.needBuy?'<button class="btn small" id="buyBtn3">شراء رصيد</button>':''}</div>`}
   if(cur.status==='done'&&!cur.busy&&cur.mode!=='local'){
-    h+=`<div class="card"><h2>تصحيح أو معلومة جديدة</h2><p class="muted" style="margin:0">إن لم يطابق التعبير حالك، أو تذكرت تفصيلاً، اكتبه هنا ليعيد النظر.</p><textarea id="noteBox" style="min-height:90px" placeholder="مثال: ليس عندي خلاف مع والديّ، لكن عندي نزاع مع أخي على ميراث"></textarea><button class="btn" id="noteBtn">أعد النظر</button></div>`;
+    h+=`<div class="card"><h2>تصحيح أو معلومة جديدة</h2><p class="muted" style="margin:0">إن لم يطابق التعبير حالك، أو تذكرت تفصيلاً، اكتبه هنا ليعيد النظر.</p><textarea id="noteBox" style="min-height:90px" placeholder="مثال: ليس عندي خلاف مع والديّ، لكن عندي نزاع مع أخي على ميراث"></textarea><div class="microw"><button type="button" class="mic" data-for="noteBox">🎤 اكتب بصوتك</button></div><button class="btn" id="noteBtn">أعد النظر</button></div>`;
   }
   h+=`<div class="row"><button class="btn ghost" id="delBtn">${cur.private?'غير محفوظة في السجل':'حذف هذه الرؤيا'}</button></div>`;
   h+=`<div class="row"><button class="btn ghost" id="newBtn">رؤيا جديدة</button>${cur.status==='done'&&cur.mode!=='local'?'<button class="btn ghost" id="copyBtn">نسخ التعبير</button>':''}</div>`;
@@ -915,7 +984,7 @@ function renderSession(){
     b.parentElement.querySelectorAll('.opt').forEach(x=>x.classList.toggle('on',x===b));
   });
   el.querySelectorAll('.q input').forEach(inp=>inp.oninput=()=>{
-    const u=cur.ui[+inp.dataset.i];const qid=inp.dataset.q;const sel=inp.parentElement.querySelector('.opt.on');
+    const u=cur.ui[+inp.dataset.i];const qid=inp.dataset.q;const sel=inp.closest('.q').querySelector('.opt.on');
     const v=inp.value.trim();u.answers[qid]=sel?(sel.dataset.v+(v?'، '+v:'')):v;
   });
   el.querySelectorAll('[data-send]').forEach(b=>b.onclick=()=>submitAnswers(+b.dataset.send,b.dataset.force==='1'));
@@ -936,7 +1005,7 @@ function renderQuestions(u,i){
     if(u.done)h+=`<div class="qa">${esc(u.answers[q.id]||'(لم يُجب)')}</div>`;
     else{
       if(q.options&&q.options.length)h+=`<div class="opts">${q.options.map(o=>`<button class="opt ${(u.answers[q.id]||'').split('، ')[0]===o?'on':''}" data-i="${i}" data-q="${esc(q.id)}" data-v="${esc(o)}">${esc(o)}</button>`).join('')}</div>`;
-      h+=`<input data-i="${i}" data-q="${esc(q.id)}" placeholder="${q.options&&q.options.length?'تفصيل إضافي (اختياري)':'اكتب إجابتك'}">`;
+      h+=`<div class="ansrow"><input data-i="${i}" data-q="${esc(q.id)}" placeholder="${q.options&&q.options.length?'تفصيل إضافي (اختياري)':'اكتب إجابتك أو تكلّم'}"><button type="button" class="mic mini" title="اكتب بصوتك">🎤</button></div>`;
     }
     h+=`</div>`;
   });
