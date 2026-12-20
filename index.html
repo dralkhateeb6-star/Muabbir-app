@@ -472,7 +472,9 @@ function loadMoyasar(){
   });
 }
 async function openBuy(){
-  if(IN_APP){
+  if(IN_APP&&!CONFIG&&WORKER_URL)await loadConfig();
+  // In the app: with Gumroad, use the Gumroad window below (pay in the browser, then paste the key here).
+  if(IN_APP&&!(CONFIG&&CONFIG.gumroad_url)){
     showModal(`<h2>شراء رصيد</h2><p class="muted" style="margin-top:0">ستفتح صفحة الشراء في المتصفح. بعد الدفع يظهر لك <b>كود الرصيد</b>: انسخه، ثم ارجع إلى التطبيق وأدخله في <b>الإعدادات</b> ← كود الرصيد.</p>
       <button class="btn" id="goBuy">المتابعة إلى صفحة الشراء</button>
       <button class="btn ghost" data-close>إلغاء</button>`);
