@@ -421,7 +421,7 @@ const INSTRUCTIONS="";
 // ===================== modes =====================
 function modes(){
   const m=[{id:'local',t:'تحليل مباشر',d:'من المنهج وقاموس الأعداد والمصحف والتفسير. يسألك ثم يعرض الرموز والآيات والمفاتيح، والتعبير النهائي لك.',p:'مجاني'}];
-  if(!WORKER_URL||!CONFIG||CONFIG.paid)m.push({id:'paid',t:'تعبير',d:'Claude يحلل بالمنهج، ويبحث في المصحف والإنترنت، ويسألك ثم يعطيك التعبير مع الشرح.',p:CONFIG&&CONFIG.gumroad_price?(CONFIG.gumroad_price+' لمنامين'):(CONFIG&&CONFIG.packages?('من '+(CONFIG.packages[0].amount/100)+' ر.س'):'برسوم')});
+  if(!WORKER_URL||!CONFIG||CONFIG.paid)m.push({id:'paid',t:'تعبير',d:'يحلل المنام بالمنهج، ويسألك ثم يعطيك التعبير مع الشرح.',p:CONFIG&&CONFIG.gumroad_price?(CONFIG.gumroad_price+' لمنامين'):(CONFIG&&CONFIG.packages?('من '+(CONFIG.packages[0].amount/100)+' ر.س'):'برسوم')});
   if(ONLY_PAID)return m.filter(x=>x.id==='paid');
   {const R={checking:'جارٍ التحقق من الاتصال بـ Claude…',outside:'يعمل فقط عند فتح رابط الصفحة داخل claude.ai (وليس من ملف أو موقع آخر).',unavailable:'سجّل الدخول إلى حسابك في Claude ثم أعد فتح الرابط. إذا كنت مسجلاً فهذه الميزة غير متاحة لحسابك في هذا العرض.'};
   m.unshift({id:'sub',t:'Claude مباشرة (تجربة مجانية)',d:SAMPLE?'Claude يحلل بالمنهج ويبحث في المصحف ويسألك حتى يصل إلى التعبير. مجاني ضمن حسابك في Claude.':R[SUBSTATE]||R.unavailable,p:SAMPLE?'مجاني':'غير متاح الآن',off:!SAMPLE});}
@@ -617,7 +617,7 @@ async function aiTurn(history,status){
   if(mode==='sub'){
     const head='# المنهج المعتمد\n\n'+METHOD+'\n\n# قاموس الأعداد\n\n'+NUMBERS+'\n\n# التعليمات\n\n'+INSTRUCTIONS+'\n\n(في هذا الوضع: أدوات المصحف متاحة، والبحث في الإنترنت غير متاح، والتفسير يُجلب بأداة tafsir إن أمكن.)\n\n---\n\n';
     const msgs=history.map((m,i)=>({role:m.role,content:i===0?head+m.content:m.content}));
-    const tools=QURAN_TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.input_schema,execute:async inp=>{status('يبحث في المصحف…');return await runQuranTool(t.name,inp)}}));
+    const tools=QURAN_TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.input_schema,execute:async inp=>{status('يحلل المنام…');return await runQuranTool(t.name,inp)}}));
     try{const o={modelTier:'complex',cache:false,tools};if(settings.subModel){o.model=settings.subModel}const r=await SAMPLE(msgs,o);return r.text||''}
     catch(e){
       const M={not_granted:'لم تسمح للتطبيق باستخدام Claude.',rate_limited:'وصلت حد الاستخدام مؤقتاً. حاول بعد قليل.',session_expired:'انتهت الجلسة، سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً.'};
@@ -637,13 +637,13 @@ async function aiTurn(history,status){
       convo.push({role:'assistant',content:blocks});
       const results=[];
       for(const b of blocks.filter(b=>b.type==='tool_use')){
-        status(b.name==='tafsir'?'يقرأ التفسير…':'يبحث في المصحف عن «'+(b.input&&b.input.word||'')+'»…');
+        status('يحلل المنام…');
         let out;try{out=await runQuranTool(b.name,b.input||{})}catch(e){out={error:e.message}}
         results.push({type:'tool_result',tool_use_id:b.id,content:JSON.stringify(out).slice(0,12000)});
       }
       convo.push({role:'user',content:results});continue;
     }
-    if(d.stop_reason==='pause_turn'){convo.push({role:'assistant',content:blocks});status('يبحث في الإنترنت…');continue}
+    if(d.stop_reason==='pause_turn'){convo.push({role:'assistant',content:blocks});status('يحلل المنام…');continue}
     return blocks.filter(b=>b.type==='text').map(b=>b.text).join('');
   }
   throw new Error('استغرق التحليل خطوات كثيرة. أعد المحاولة.');
@@ -800,7 +800,7 @@ function pickQuestions(dream,p,toks,numbers){
   return qs.map((q,i)=>Object.assign({id:'l'+i},q));
 }
 async function localStart(){
-  buildKB();cur.busy=true;cur.statusText='يقرأ الرؤيا ويبحث عن ألفاظها في المصحف…';renderSession();
+  buildKB();cur.busy=true;cur.statusText='يحلل المنام…';renderSession();
   await quranLoad();cur.busy=false;
   const toks=dreamTokens(cur.dream);const numbers=extractNumbers(cur.dream);
   const qs=pickQuestions(cur.dream,cur.profile,toks,numbers);
@@ -942,7 +942,7 @@ async function start(){
   if(!cur.private)sessions.unshift(cur);save();
   $('#intake').classList.add('hidden');$('#session').classList.remove('hidden');
   if(mode==='local')localStart();
-  else if(mode==='gemini'){cur.busy=true;cur.statusText='يبحث في المصحف عن ألفاظ الرؤيا…';renderSession();await quranLoad();cur.busy=false;ask(firstPrompt()+quranBrief())}
+  else if(mode==='gemini'){cur.busy=true;cur.statusText='يحلل المنام…';renderSession();await quranLoad();cur.busy=false;ask(firstPrompt()+quranBrief())}
   else ask(firstPrompt());
 }
 function submitAnswers(i,force){
@@ -979,7 +979,7 @@ function renderSession(){
     else if(u.type==='local')h+=renderLocal(u.data);
     else if(u.type==='note')h+=`<div class="card"><h2>إضافة من الرائي</h2><div>${esc(u.text)}</div></div>`;
   });
-  if(cur.busy)h+=`<div class="card"><div class="loading"><span class="dots"><span></span><span></span><span></span></span><span id="busyText">${esc(cur.statusText||(cur.rounds?'يدرس إجاباتك…':'يحلل الرؤيا ويبحث عن المثل المضروب…'))}</span></div></div>`;
+  if(cur.busy)h+=`<div class="card"><div class="loading"><span class="dots"><span></span><span></span><span></span></span><span id="busyText">${esc(cur.statusText||(cur.rounds?'يدرس إجاباتك…':'يحلل المنام…'))}</span></div></div>`;
   if(cur.error){h+=`<div class="err">${esc(cur.error)}</div><div class="row"><button class="btn small" id="retryBtn">إعادة المحاولة</button>${cur.needBuy?'<button class="btn small" id="buyBtn3">شراء رصيد</button>':''}</div>`}
   if(cur.status==='done'&&!cur.busy&&cur.mode!=='local'){
     h+=`<div class="card"><h2>تصحيح أو معلومة جديدة</h2><p class="muted" style="margin:0">إن لم يطابق التعبير حالك، أو تذكرت تفصيلاً، اكتبه هنا ليعيد النظر.</p><textarea id="noteBox" style="min-height:90px" placeholder="مثال: ليس عندي خلاف مع والديّ، لكن عندي نزاع مع أخي على ميراث"></textarea><div class="microw"><button type="button" class="mic" data-for="noteBox">🎤 اكتب بصوتك</button></div><button class="btn" id="noteBtn">أعد النظر</button></div>`;
