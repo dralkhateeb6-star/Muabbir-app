@@ -6,9 +6,10 @@ Quran text (`quran-json@3.1.2`). `OfflineAssetsWebViewClient` answers the page's
 quran-json requests from those copies. Back button: closes a dialog, else goes to the first tab,
 else a second press sends the app to the background.
 
-Inside the app only (`IN_APP` in index.html, via `Capacitor.isNativePlatform()`), the "buy credits"
-buttons are hidden (Google Play payments policy); entering an existing credit code still works.
-The browser version is unchanged.
+Inside the app (`IN_APP` in index.html, via `Capacitor.isNativePlatform()`), "buy credits" shows a
+short dialog and opens the web purchase page (`?buy=1` opens the buy dialog there) in the phone's
+browser; the code is then entered in Settings. Note: Google Play's payments policy may not allow
+linking to an outside payment page for digital credits.
 
 CI: `.github/workflows/android.yml` (debug APK `Muabbir-debug-apk`, optional Appetize upload,
 signed release AAB/APK when the 4 signing secrets exist). `create-keystore.yml` makes the upload key once.

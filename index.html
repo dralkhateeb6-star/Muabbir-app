@@ -112,7 +112,6 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
 .vs{font-family:'Amiri',serif;font-size:18px;line-height:1.9;margin:6px 0}
 .vs small{font-family:Tajawal;color:var(--muted);font-size:12px}
 a{color:var(--teal)}
-.inapp .no-app,html:not(.inapp) .app-only{display:none!important}
 .code{font-family:monospace;font-size:20px;letter-spacing:2px;color:var(--gold);background:#0f1330;border:1px dashed var(--gold2);border-radius:10px;padding:8px 12px;display:inline-block}
 </style>
 </head>
@@ -173,11 +172,11 @@ a{color:var(--teal)}
 
   <section id="tab-set" class="hidden">
     <div class="card">
-      <h2>رصيد التعبير بالذكاء الاصطناعي</h2>
-      <p class="muted no-app" style="margin-top:0">عند الشراء تحصل على كود رصيد. احفظه لتستعمله من أي جهاز.</p><p class="muted app-only" style="margin-top:0">إن كان لديك كود رصيد فأدخله هنا لتستعمله في هذا الجهاز.</p>
+      <h2>رصيد التعبير</h2>
+      <p class="muted" style="margin-top:0">عند الشراء تحصل على كود رصيد. احفظه لتستعمله من أي جهاز.</p>
       <label>كود الرصيد</label>
       <input id="s_code" placeholder="مثال: ABCD-EFGH" autocomplete="off" style="text-transform:uppercase;letter-spacing:1px">
-      <div class="row"><button class="btn ghost" id="checkCode">تحقق من الرصيد</button><button class="btn no-app" id="buyBtn2">شراء رصيد</button></div>
+      <div class="row"><button class="btn ghost" id="checkCode">تحقق من الرصيد</button><button class="btn" id="buyBtn2">شراء رصيد</button></div>
       <div id="codeMsg"></div>
     </div>
     <div class="card">
@@ -218,9 +217,9 @@ a{color:var(--teal)}
 // ===================== إعداد المالك =====================
 // بعد نشر الـ Worker ضع رابطه هنا، مثل: 'https://muabbir.username.workers.dev'
 const WORKER_URL='https://muabbir-pay.dralkhateeb6.workers.dev';
-// Android app (Capacitor): no buying inside the app (Google Play rules). Existing credit codes still work. Browser unchanged.
+// Android app (Capacitor): "buy credits" opens the purchase page in the phone's browser; the code is then entered in Settings.
 const IN_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capacitor.isNativePlatform());
-if(IN_APP)document.documentElement.classList.add('inapp');
+const BUY_PAGE='https://dralkhateeb6-star.github.io/Muabbir-app/?buy=1';
 const ONLY_CLAUDE=false;
 const ONLY_PAID=true;
 // مفتاح Gemini المجاني من aistudio.google.com — قيّده بموقعك (انظر README)
@@ -422,12 +421,12 @@ const INSTRUCTIONS="";
 // ===================== modes =====================
 function modes(){
   const m=[{id:'local',t:'تحليل مباشر',d:'من المنهج وقاموس الأعداد والمصحف والتفسير. يسألك ثم يعرض الرموز والآيات والمفاتيح، والتعبير النهائي لك.',p:'مجاني'}];
-  if(!WORKER_URL||!CONFIG||CONFIG.paid)m.push({id:'paid',t:'تعبير بالذكاء الاصطناعي',d:'Claude يحلل بالمنهج، ويبحث في المصحف والإنترنت، ويسألك ثم يعطيك التعبير مع الشرح.',p:IN_APP?'بكود الرصيد':CONFIG&&CONFIG.gumroad_price?(CONFIG.gumroad_price+' لمنامين'):(CONFIG&&CONFIG.packages?('من '+(CONFIG.packages[0].amount/100)+' ر.س'):'برسوم')});
+  if(!WORKER_URL||!CONFIG||CONFIG.paid)m.push({id:'paid',t:'تعبير',d:'Claude يحلل بالمنهج، ويبحث في المصحف والإنترنت، ويسألك ثم يعطيك التعبير مع الشرح.',p:CONFIG&&CONFIG.gumroad_price?(CONFIG.gumroad_price+' لمنامين'):(CONFIG&&CONFIG.packages?('من '+(CONFIG.packages[0].amount/100)+' ر.س'):'برسوم')});
   if(ONLY_PAID)return m.filter(x=>x.id==='paid');
   {const R={checking:'جارٍ التحقق من الاتصال بـ Claude…',outside:'يعمل فقط عند فتح رابط الصفحة داخل claude.ai (وليس من ملف أو موقع آخر).',unavailable:'سجّل الدخول إلى حسابك في Claude ثم أعد فتح الرابط. إذا كنت مسجلاً فهذه الميزة غير متاحة لحسابك في هذا العرض.'};
   m.unshift({id:'sub',t:'Claude مباشرة (تجربة مجانية)',d:SAMPLE?'Claude يحلل بالمنهج ويبحث في المصحف ويسألك حتى يصل إلى التعبير. مجاني ضمن حسابك في Claude.':R[SUBSTATE]||R.unavailable,p:SAMPLE?'مجاني':'غير متاح الآن',off:!SAMPLE});}
   const inClaude=!!(window.claude&&window.claude.use);
-  if(!inClaude&&(GEMINI_KEY||settings.gkey||(CONFIG&&CONFIG.gemini)))m.unshift({id:'gemini',t:'تعبير بالذكاء الاصطناعي (مجاني)',d:'يحلل بالمنهج، ويبحث في المصحف، ويسألك جولة بعد جولة حتى يصل إلى التعبير. بلا تسجيل ولا دفع.',p:'مجاني'});
+  if(!inClaude&&(GEMINI_KEY||settings.gkey||(CONFIG&&CONFIG.gemini)))m.unshift({id:'gemini',t:'تعبير (مجاني)',d:'يحلل بالمنهج، ويبحث في المصحف، ويسألك جولة بعد جولة حتى يصل إلى التعبير. بلا تسجيل ولا دفع.',p:'مجاني'});
   if(SUBSTATE==='outside'){const i=m.findIndex(x=>x.id==='sub');if(i>=0)m.splice(i,1)}
   if(ONLY_CLAUDE){const s=m.find(x=>x.id==='sub');if(s){s.t='التعبير بـ Claude';s.p=SAMPLE?'من حسابك':'غير متاح الآن'}return s?[s]:[]}
   if(settings.key)m.push({id:'key',t:'مفتاحي الخاص',d:'للمطوّر: يستعمل مفتاح Anthropic المحفوظ في هذا الجهاز.',p:'حسب الاستخدام'});
@@ -444,7 +443,7 @@ function renderModes(){
   }
   if(settings.mode==='paid'){
     if(!WORKER_URL)bh='<p class="note">خدمة الدفع لم تُفعَّل بعد في هذه النسخة.</p>';
-    else bh=`<div class="bal"><span>${settings.code?`كودك: <b>${esc(settings.code)}</b> · الرصيد: <b id="balN">…</b>`:'ليس لديك رصيد بعد'}</span><button class="btn small no-app" id="buyBtn">${settings.code?'زيادة الرصيد':'شراء رصيد'}</button></div>`;
+    else bh=`<div class="bal"><span>${settings.code?`كودك: <b>${esc(settings.code)}</b> · الرصيد: <b id="balN">…</b>`:'ليس لديك رصيد بعد'}</span><button class="btn small" id="buyBtn">${settings.code?'زيادة الرصيد':'شراء رصيد'}</button></div>`;
   }
   $('#balBox').innerHTML=bh;
   const sm=$('#subModel');if(sm)sm.onchange=()=>{settings.subModel=sm.value;saveSettings()};
@@ -473,7 +472,13 @@ function loadMoyasar(){
   });
 }
 async function openBuy(){
-  if(IN_APP)return;
+  if(IN_APP){
+    showModal(`<h2>شراء رصيد</h2><p class="muted" style="margin-top:0">ستفتح صفحة الشراء في المتصفح. بعد الدفع يظهر لك <b>كود الرصيد</b>: انسخه، ثم ارجع إلى التطبيق وأدخله في <b>الإعدادات</b> ← كود الرصيد.</p>
+      <button class="btn" id="goBuy">المتابعة إلى صفحة الشراء</button>
+      <button class="btn ghost" data-close>إلغاء</button>`);
+    $('#goBuy').onclick=()=>{$('#modalRoot').innerHTML='';location.href=BUY_PAGE};
+    return;
+  }
   if(!WORKER_URL){showModal('<h2>الدفع غير مفعّل</h2><p class="muted">لم يُربط هذا الإصدار بخادم الدفع بعد.</p><button class="btn ghost" data-close>إغلاق</button>');return}
   if(!CONFIG)await loadConfig();
   if(!CONFIG){showModal('<h2>تعذر الاتصال</h2><p class="muted">لم نتمكن من الوصول إلى خادم الدفع. حاول لاحقاً.</p><button class="btn ghost" data-close>إغلاق</button>');return}
@@ -847,7 +852,7 @@ function renderLocal(d){
   const sm=localSummary(d);
   let h=`<div class="card interp"><h2>الخلاصة</h2><p style="font-size:18px;font-weight:700;line-height:1.9;margin:8px 0">${esc(sm.final)}</p>
     ${sm.why.length?`<h3>لماذا؟</h3><ul style="margin:0;padding-inline-start:20px">${sm.why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`:''}
-    <p class="muted" style="font-size:13px">خلاصة آلية من المنهج والمصحف، وليست تعبيراً كاملاً. للتعبير المجمل مع الربط بين الرموز استعمل التعبير بالذكاء الاصطناعي.</p>
+    <p class="muted" style="font-size:13px">خلاصة آلية من المنهج والمصحف، وليست تعبيراً كاملاً. للتعبير المجمل مع الربط بين الرموز استعمل التعبير.</p>
     <details><summary>تفاصيل الأدلة</summary>`;
   if(d.screening.length)h+=`<h3>١. الفرز</h3>${d.screening.map(s=>`<div class="ev">${esc(s)}</div>`).join('')}`;
   h+=`<h3>٢. المثل المضروب في القرآن</h3>`;
@@ -872,7 +877,7 @@ function renderLocal(d){
   }
   h+=`<h3>٥. شرط التماسك</h3><div class="muted">لا يُقبل تعبير إلا إذا اجتمعت الرموز كلها في قصة واحدة تطابق حال الرائي. وإذا بقي رمز خارج القصة يُعاد التحليل.</div>`;
   h+=`</details>`;
-  h+=`<div class="row" style="margin-top:12px"><button class="btn ghost" id="copyLocal">نسخ ملف التحليل</button>${WORKER_URL||SAMPLE||settings.key||GEMINI_KEY||settings.gkey?'<button class="btn" id="toAI">أكمل بالتعبير بالذكاء الاصطناعي</button>':''}</div>`;
+  h+=`<div class="row" style="margin-top:12px"><button class="btn ghost" id="copyLocal">نسخ ملف التحليل</button>${WORKER_URL||SAMPLE||settings.key||GEMINI_KEY||settings.gkey?'<button class="btn" id="toAI">أكمل بالتعبير</button>':''}</div>`;
   return h+`</div>`;
 }
 function localSummary(d){
@@ -975,7 +980,7 @@ function renderSession(){
     else if(u.type==='note')h+=`<div class="card"><h2>إضافة من الرائي</h2><div>${esc(u.text)}</div></div>`;
   });
   if(cur.busy)h+=`<div class="card"><div class="loading"><span class="dots"><span></span><span></span><span></span></span><span id="busyText">${esc(cur.statusText||(cur.rounds?'يدرس إجاباتك…':'يحلل الرؤيا ويبحث عن المثل المضروب…'))}</span></div></div>`;
-  if(cur.error){h+=`<div class="err">${esc(cur.error)}</div><div class="row"><button class="btn small" id="retryBtn">إعادة المحاولة</button>${cur.needBuy?'<button class="btn small no-app" id="buyBtn3">شراء رصيد</button>':''}</div>`}
+  if(cur.error){h+=`<div class="err">${esc(cur.error)}</div><div class="row"><button class="btn small" id="retryBtn">إعادة المحاولة</button>${cur.needBuy?'<button class="btn small" id="buyBtn3">شراء رصيد</button>':''}</div>`}
   if(cur.status==='done'&&!cur.busy&&cur.mode!=='local'){
     h+=`<div class="card"><h2>تصحيح أو معلومة جديدة</h2><p class="muted" style="margin:0">إن لم يطابق التعبير حالك، أو تذكرت تفصيلاً، اكتبه هنا ليعيد النظر.</p><textarea id="noteBox" style="min-height:90px" placeholder="مثال: ليس عندي خلاف مع والديّ، لكن عندي نزاع مع أخي على ميراث"></textarea><div class="microw"><button type="button" class="mic" data-for="noteBox">🎤 اكتب بصوتك</button></div><button class="btn" id="noteBtn">أعد النظر</button></div>`;
   }
@@ -1138,6 +1143,7 @@ if(pp){const map={name:'f_name',gender:'f_gender',age:'f_age',marital:'f_marital
 {const d=new Date();$('#f_date').value=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
 if((GEMINI_KEY||settings.gkey)&&!(window.claude&&window.claude.use)&&!LS.get('muabbir_gem_set',false)){settings.mode='gemini';LS.set('muabbir_gem_set',true);saveSettings()}
 renderModes();loadConfig();handlePaymentReturn();
+if(!IN_APP&&new URLSearchParams(location.search).get('buy')==='1'){history.replaceState(null,'',location.pathname);openBuy()}
 function initSample(tries){
   if(!(window.claude&&window.claude.use)){if(tries<6){setTimeout(()=>initSample(tries+1),500);return}SUBSTATE='outside';renderModes();return}
   window.claude.use('sample').then(s=>{
