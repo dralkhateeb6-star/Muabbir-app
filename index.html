@@ -116,6 +116,44 @@ a{color:var(--teal)}
 </style>
 </head>
 <body>
+<!-- App-only intro: splash, then (first launch only) the guest sign-in screen. The website is unchanged. -->
+<script>
+(function(){
+  var C=window.Capacitor; if(!(C&&C.isNativePlatform&&C.isNativePlatform())) return;
+  var seen=false; try{ seen=localStorage.getItem('muGuest')==='1'; }catch(e){}
+  var st=document.createElement('style');
+  st.textContent=
+  '.muI{position:fixed;inset:0;z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;overflow:hidden;transition:opacity .5s ease;'+
+    'background:radial-gradient(70vw 50vh at 85% 0%,#232a5e 0%,transparent 70%),radial-gradient(60vw 40vh at 0% 60%,#1d2350 0%,transparent 70%),linear-gradient(#10163a,#0b1027);color:#ecebf5;font-family:Tajawal,system-ui,sans-serif}'+
+  '.muI.off{opacity:0;pointer-events:none}.muI.gone{display:none}'+
+  '.muI .gd{background:linear-gradient(180deg,#f7dc98,#e2b85e 50%,#b98a35);-webkit-background-clip:text;background-clip:text;color:transparent}'+
+  '.muI .cr{width:min(86vw,46vh,440px);aspect-ratio:1170/1110;background:url(img/crescent.jpg) center/100% 100%;-webkit-mask-image:radial-gradient(closest-side,#000 55%,transparent 97%);mask-image:radial-gradient(closest-side,#000 55%,transparent 97%);mix-blend-mode:lighten}'+
+  '.muI .t{width:min(50vw,25vh,250px);aspect-ratio:720/432;margin:-3vh 0 0;background:url(img/title.jpg) center/100% 100%;mix-blend-mode:lighten;font-size:0;color:transparent;-webkit-mask-image:radial-gradient(closest-side,#000 75%,transparent);mask-image:radial-gradient(closest-side,#000 75%,transparent)}'+
+  '.muI .tg{font:700 min(5.4vw,24px)/1.6 Tajawal,sans-serif;color:#e5c07b;margin:6px 0 2px}'+
+  '.muI .sb{font-size:min(4.3vw,18px);color:#c9cbe2;margin:0}'+
+  '.muI .or{width:min(72vw,360px);aspect-ratio:990/270;margin-top:3vh;background:url(img/ornament.jpg) center/100% 100%;-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,transparent 85%,transparent);mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);mix-blend-mode:lighten}'+
+  '.muI .ft{position:absolute;bottom:max(22px,3vh);left:0;right:0;font-size:14px;color:#8f92b5}'+
+  '#muLogin .cr{width:min(62vw,30vh,320px)}#muLogin .t{width:min(38vw,18vh,190px)}'+
+  '#muLogin .hi{font:700 min(7vw,30px)/1.4 Tajawal,sans-serif;margin:3vh 0 4px}'+
+  '#muLogin .go{width:min(100%,420px);margin-top:3vh;padding:15px;border:0;border-radius:14px;font:800 18px Tajawal,sans-serif;color:#2b1d05;cursor:pointer;'+
+    'background:linear-gradient(180deg,#f6d98f,#ddb257 55%,#c3913a);box-shadow:0 0 26px rgba(229,192,123,.35),inset 0 1px 0 rgba(255,255,255,.5)}'+
+  '#muLogin .go:active{transform:scale(.98)}#muLogin .nt{font-size:13px;color:#8f92b5;margin-top:12px;max-width:420px}';
+  document.head.appendChild(st);
+  var head='<div class="cr" role="img" aria-label="هلال"></div><h1 class="t">مُعبِّر</h1><p class="tg">تعبير الرؤى بمنهج المثل المضروب</p>';
+  if(!seen){
+    var lg=document.createElement('div'); lg.id='muLogin'; lg.className='muI';
+    lg.innerHTML=head+'<p class="hi gd">مرحباً بك</p><p class="sb">ابدأ رحلتك في تفسير رؤاك</p>'+
+      '<button type="button" class="go">الدخول كزائر</button><p class="nt">لا يحتاج إلى حساب. رصيدك ومناماتك محفوظة على هذا الجهاز.</p>';
+    lg.querySelector('.go').addEventListener('click',function(){ try{ localStorage.setItem('muGuest','1'); }catch(e){} hide(lg); });
+    document.body.appendChild(lg);
+  }
+  var sp=document.createElement('div'); sp.id='muSplash'; sp.className='muI';
+  sp.innerHTML=head+'<p class="sb">نافذتك لفهم وتفسير رؤاك وأحلامك</p><div class="or"></div><div class="ft">تطبيق مُعبِّر • تفسير الرؤى والأحلام</div>';
+  document.body.appendChild(sp);
+  function hide(el){ el.classList.add('off'); setTimeout(function(){ el.classList.add('gone'); },520); }
+  setTimeout(function(){ hide(sp); },1800);
+})();
+</script>
 <div class="stars"></div>
 <div class="wrap">
   <header>
