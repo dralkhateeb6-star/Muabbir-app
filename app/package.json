@@ -1,0 +1,19 @@
+{
+  "name": "muabbir-app",
+  "version": "1.0.0",
+  "private": true,
+  "description": "معبّر - Android app wrapper (Capacitor) around the web app",
+  "scripts": {
+    "sync-web": "bash scripts/sync-web.sh",
+    "sync": "bash scripts/sync-web.sh && cap sync android"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.2.0",
+    "@capacitor/core": "^9.2.0",
+    "@capacitor/splash-screen": "^9.0.2"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "9.2.0",
+    "quran-json": "3.1.2"
+  }
+}
