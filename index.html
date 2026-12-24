@@ -377,13 +377,15 @@ function micToggle(btn,el){
   if(micRec){micRec.want=false;const r0=micRec;try{r0.stop()}catch(e){}
     setTimeout(()=>{if(micRec===r0){try{r0.abort()}catch(e){}micFinish(r0)}},1200);micSet(btn,false);micNote(el,'');return}
   if(!SRcls||micBlocked()){micKeyboard(el);return}
+  const mobileUA=/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  if(mobileUA)micKeyboard(el);
   const iOS=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
   const base=el.value?el.value.replace(/\s*$/,' '):'';let fin='';
   const sess={want:true,heard:false,btn,el};
   const run=()=>{
     const r=new SRcls();r.lang='ar-SA';r.continuous=!(iOS||/Android/i.test(navigator.userAgent));r.interimResults=true;
     Object.assign(r,{want:sess.want});micRec=r;r.sess=sess;
-    r.onaudiostart=()=>{micNote(el,'🔴 أسمعك… تكلّم الآن')};
+    r.onaudiostart=()=>{sess.audio=true;LS.set('muabbir_mic_fail',0);micNote(el,'🔴 أسمعك… تكلّم الآن')};
     r.onresult=e=>{sess.heard=true;let tmp='';for(let k=e.resultIndex;k<e.results.length;k++){const t=e.results[k][0].transcript;if(e.results[k].isFinal)fin+=t.trim()+' ';else tmp+=t}
       el.value=base+fin+tmp;el.dispatchEvent(new Event('input',{bubbles:true}));micNote(el,'🔴 أسمعك… اضغط «إيقاف» عند الانتهاء')};
     r.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed'||e.error==='audio-capture'){sess.want=false;r.want=false;micMarkBlocked();micKeyboard(el);micNote(el,'لم يُسمح بالميكروفون هنا. استخدم زر 🎤 في لوحة المفاتيح.')}};
@@ -393,6 +395,9 @@ function micToggle(btn,el){
     r.start();
   };
   try{run();micSet(btn,true);micNote(el,'⏳ جارٍ تشغيل الميكروفون…')}catch(err){micRec=null;micMarkBlocked();micKeyboard(el);return}
+  setTimeout(()=>{if(micRec&&micRec.sess===sess&&!sess.audio){sess.want=false;micRec.want=false;const r0=micRec;try{r0.abort()}catch(e){}micFinish(r0);
+      const f=LS.get('muabbir_mic_fail',0)+1;LS.set('muabbir_mic_fail',f);if(f>=2)micMarkBlocked();
+      micNote(el,'لم يعمل الميكروفون هنا. اضغط زر 🎤 في لوحة المفاتيح وتكلّم.')}},3500);
   setTimeout(()=>{if(micRec&&micRec.sess===sess&&!sess.heard){micNote(el,'لا أسمع شيئاً بعد. تكلّم بصوت واضح، أو اضغط «إيقاف» واستخدم زر 🎤 في لوحة المفاتيح.')}},7000);
 }
 function micFinish(r){const s=r.sess||{};if(micRec===r)micRec=null;if(s.btn)micSet(s.btn,false);
@@ -638,6 +643,12 @@ async function aiTurn(history,status){
   }
   throw new Error('استغرق التحليل خطوات كثيرة. أعد المحاولة.');
 }
+function notArabic(o){
+  const pick=[];const q=o.questions||[];q.forEach(x=>{pick.push(x.text||'');(x.options||[]).forEach(y=>pick.push(y))});
+  pick.push(o.final||'');(o.why||[]).forEach(w=>pick.push(typeof w==='string'?w:''));
+  const t=pick.join(' ');const lat=(t.match(/[A-Za-z]/g)||[]).length,ar=(t.match(/[\u0621-\u064A]/g)||[]).length;
+  return lat>20&&lat>ar*0.5;
+}
 async function ask(userText){
   cur.messages.push({role:'user',content:userText});
   cur.busy=true;cur.error=null;cur.statusText='';renderSession();scrollEnd();
@@ -649,6 +660,9 @@ async function ask(userText){
       obj=parseJSON(text);
     }
     if(obj.phase==='questions'&&(!obj.questions||!obj.questions.length))obj.phase='interpretation';
+    if(notArabic(obj)){status('ترجمة الرد إلى العربية…');
+      try{const t2=await aiTurn(cur.messages.concat([{role:'assistant',content:'<json>'+JSON.stringify(obj)+'</json>'},{role:'user',content:'كتبتَ ردك أو جزءاً منه بالإنجليزية. أعد الرد نفسه بالمعنى نفسه كاملاً بالعربية الفصحى المبسطة (الأسئلة والخيارات والتعبير وكل النصوص)، كائن JSON واحداً داخل <json></json> فقط.'}]),status);
+        const o2=parseJSON(t2);if(o2&&!notArabic(o2))obj=o2}catch(e){}}
     cur.messages.push({role:'assistant',content:'<json>'+JSON.stringify(obj)+'</json>'});
     if(obj.phase==='questions'){cur.rounds++;cur.ui.push({type:'questions',data:obj,answers:{},done:false})}
     else{cur.ui.push({type:'interp',data:obj});cur.status='done'}
