@@ -144,7 +144,7 @@ a{color:var(--teal)}
         <div><label>الحالة الاجتماعية</label><select id="f_marital"><option value="">—</option><option>أعزب/عزباء</option><option>متزوج/متزوجة</option><option>مخطوب/مخطوبة</option><option>مطلق/مطلقة</option><option>أرمل/أرملة</option></select></div>
         <div><label>الأبناء</label><input id="f_kids" placeholder="مثال: ولدان وبنت / حامل"></div>
         <div><label>المهنة أو الدراسة</label><input id="f_job" placeholder="مثال: معلّمة، تاجر، طالب طب"></div>
-        <div><label>البلد ومكان الإقامة</label><input id="f_country" placeholder="مثال: سوداني مقيم في الرياض"></div>
+        <div><label>البلد ومكان الإقامة</label><input id="f_country" placeholder="مثال: سعودي مقيم في الرياض"></div>
         <div><label>الحالة الدينية (تقريبية)</label><select id="f_religion"><option value="">—</option><option>محافظ على الصلاة</option><option>متوسط</option><option>مقصّر</option></select></div>
       </div>
       <label>الحالة الصحية والنفسية</label><input id="f_health" placeholder="مرض، ألم، قلق، حمل… أو لا شيء">
@@ -219,7 +219,7 @@ a{color:var(--teal)}
 const WORKER_URL='https://muabbir-pay.dralkhateeb6.workers.dev';
 const ONLY_CLAUDE=false;
 const ONLY_PAID=true;
-const APP_LINK=(location.protocol==='https:'&&!/claude|anthropic|claudeusercontent/.test(location.host))?(location.host+location.pathname).replace(/\/index\.html$/,'/').replace(/\/$/,''):'dralkhateeb6-star.github.io/Muabbir-App';
+const APP_LINK=(location.protocol==='https:'&&!/claude|anthropic|claudeusercontent/.test(location.host))?(location.host+location.pathname).replace(/\/index\.html$/,'/').replace(/\/$/,''):'dralkhateeb6-star.github.io/Muabbir-app';
 // مفتاح Gemini المجاني من aistudio.google.com — قيّده بموقعك (انظر README)
 const GEMINI_KEY='';
 const GEMINI_MODEL='gemini-flash-latest';
