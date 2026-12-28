@@ -182,7 +182,7 @@ a{color:var(--teal)}
         <div><label>الحالة الاجتماعية</label><select id="f_marital"><option value="">—</option><option>أعزب/عزباء</option><option>متزوج/متزوجة</option><option>مخطوب/مخطوبة</option><option>مطلق/مطلقة</option><option>أرمل/أرملة</option></select></div>
         <div><label>الأبناء</label><input id="f_kids" placeholder="مثال: ولدان وبنت / حامل"></div>
         <div><label>المهنة أو الدراسة</label><input id="f_job" placeholder="مثال: معلّمة، تاجر، طالب طب"></div>
-        <div><label>البلد ومكان الإقامة</label><input id="f_country" placeholder="مثال: سوداني مقيم في الرياض"></div>
+        <div><label>البلد ومكان الإقامة</label><input id="f_country" placeholder="مثال: سعودي مقيم في الرياض"></div>
         <div><label>الحالة الدينية (تقريبية)</label><select id="f_religion"><option value="">—</option><option>محافظ على الصلاة</option><option>متوسط</option><option>مقصّر</option></select></div>
       </div>
       <label>الحالة الصحية والنفسية</label><input id="f_health" placeholder="مرض، ألم، قلق، حمل… أو لا شيء">
@@ -260,7 +260,7 @@ const IN_APP=!!(window.Capacitor&&window.Capacitor.isNativePlatform&&window.Capa
 const BUY_PAGE='https://dralkhateeb6-star.github.io/Muabbir-app/?buy=1';
 const ONLY_CLAUDE=false;
 const ONLY_PAID=true;
-const APP_LINK=(location.protocol==='https:'&&!/claude|anthropic|claudeusercontent/.test(location.host))?(location.host+location.pathname).replace(/\/index\.html$/,'/').replace(/\/$/,''):'dralkhateeb6-star.github.io/Muabbir-App';
+const APP_LINK=(location.protocol==='https:'&&!/claude|anthropic|claudeusercontent/.test(location.host))?(location.host+location.pathname).replace(/\/index\.html$/,'/').replace(/\/$/,''):'dralkhateeb6-star.github.io/Muabbir-app';
 // مفتاح Gemini المجاني من aistudio.google.com — قيّده بموقعك (انظر README)
 const GEMINI_KEY='';
 const GEMINI_MODEL='gemini-flash-latest';
@@ -739,6 +739,9 @@ async function geminiTurn(history,status){
   throw new Error('خوادم Gemini المجانية مزدحمة الآن. اضغط «إعادة المحاولة» بعد دقيقة، وإجاباتك محفوظة.');
 }
 function workLabel(){return (typeof cur!=='undefined'&&cur&&cur.rounds)?'يحلل إجاباتك…':'يحلل رؤياك…'}
+const SRC_OF={quran_search:'q',quran_verse:'q',tafsir:'q',hadith_search:'h',shihab_search:'s'};
+const SRC_NAME={q:'المصحف',h:'الأحاديث',s:'الشهاب العابر'};
+function markSrc(name){const k=SRC_OF[name];if(k&&cur){cur.src=cur.src||{};cur.src[k]=1}}
 function toolLabel(uses){
   const n={quran_search:'المصحف',quran_verse:'المصحف',tafsir:'التفسير',hadith_search:'كتب الحديث',shihab_search:'كتاب الشهاب العابر'};
   const kinds=[...new Set(uses.map(u=>n[u.name]||'المصادر'))];
@@ -751,7 +754,7 @@ async function aiTurn(history,status){
   if(mode==='sub'){
     const head='# المنهج المعتمد\n\n'+METHOD+'\n\n# قاموس الأعداد\n\n'+NUMBERS+'\n\n# التعليمات\n\n'+INSTRUCTIONS+'\n\n(في هذا الوضع: أدوات المصحف والتفسير والأحاديث (hadith_search) وكتاب الشهاب العابر (shihab_search) متاحة، والبحث في الإنترنت غير متاح.)\n\n---\n\n';
     const msgs=history.map((m,i)=>({role:m.role,content:i===0?head+m.content:m.content}));
-    const tools=QURAN_TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.input_schema,execute:async inp=>{status(toolLabel([{name:t.name,input:inp}]));return await runQuranTool(t.name,inp)}}));
+    const tools=QURAN_TOOLS.map(t=>({name:t.name,description:t.description,inputSchema:t.input_schema,execute:async inp=>{markSrc(t.name);status(toolLabel([{name:t.name,input:inp}]));return await runQuranTool(t.name,inp)}}));
     try{const o={modelTier:'complex',cache:false,tools};if(settings.subModel){o.model=settings.subModel}else if(ONLY_CLAUDE&&(cur.rounds||0)>=1){o.model='claude-opus-5-5'}const r=await SAMPLE(msgs,o);cur.modelUsed=r.modelApplied||o.model||'';return r.text||''}
     catch(e){
       const M={not_granted:'لم تسمح للتطبيق باستخدام Claude.',rate_limited:'وصلت حد الاستخدام مؤقتاً. حاول بعد قليل.',session_expired:'انتهت الجلسة، سجّل الدخول من جديد.',prompt_too_large:'النص طويل جداً.'};
@@ -771,6 +774,7 @@ async function aiTurn(history,status){
       convo.push({role:'assistant',content:blocks});
       const uses=blocks.filter(b=>b.type==='tool_use');
       status(toolLabel(uses));
+      uses.forEach(b=>markSrc(b.name));
       const results=await Promise.all(uses.map(async b=>{let out;try{out=await runQuranTool(b.name,b.input||{})}catch(e){out={error:e.message}}
         return {type:'tool_result',tool_use_id:b.id,content:JSON.stringify(out).slice(0,12000)}}));
       convo.push({role:'user',content:results});continue;
@@ -797,6 +801,13 @@ async function ask(userText){
       obj=parseJSON(text);
     }
     if(obj.phase==='questions'&&(!obj.questions||!obj.questions.length))obj.phase='interpretation';
+    // حارس المصادر: لا يُقبل التعبير قبل البحث في المصحف والأحاديث والشهاب العابر
+    if(obj.phase==='interpretation'&&(cur.mode==='sub'||cur.mode==='paid'||cur.mode==='key')&&!cur.srcRetried){
+      const miss=['q','h','s'].filter(k=>!(cur.src||{})[k]);
+      if(miss.length){cur.srcRetried=true;status(workLabel());
+        try{const t3=await aiTurn(cur.messages.concat([{role:'assistant',content:'<json>'+JSON.stringify(obj)+'</json>'},{role:'user',content:'قبل اعتماد التعبير: لم تبحث بعد في '+miss.map(k=>SRC_NAME[k]).join(' و')+'. ابحث الآن عن الرموز الرئيسية (والعلاج أو الحدث المقترح) بالأدوات الناقصة، واطلبها معاً في رد واحد، ثم أعد الرد كاملاً كائن JSON واحداً داخل <json></json>. إن رجّحت النتائج تعبيراً أدق فعدّل إليه، وإلا فأبقِ تعبيرك. ولا تخلط احتمالات متعارضة في final، أما الأجزاء المستقلة الصحيحة معاً فاذكرها جزءاً جزءاً. واذكر الاحتمالات الباقية في alternatives.'}]),status);
+          const o3=parseJSON(t3);if(o3&&o3.phase==='interpretation'&&o3.final)obj=o3}catch(e){}}
+    }
     if(notArabic(obj)){status(workLabel());
       try{const t2=await aiTurn(cur.messages.concat([{role:'assistant',content:'<json>'+JSON.stringify(obj)+'</json>'},{role:'user',content:'كتبتَ ردك أو جزءاً منه بالإنجليزية. أعد الرد نفسه بالمعنى نفسه كاملاً بالعربية الفصحى المبسطة (الأسئلة والخيارات والتعبير وكل النصوص)، كائن JSON واحداً داخل <json></json> فقط.'}]),status);
         const o2=parseJSON(t2);if(o2&&!notArabic(o2))obj=o2}catch(e){}}
@@ -1090,7 +1101,7 @@ async function start(){
 function submitAnswers(i,force){
   const u=cur.ui[i];u.done=true;
   if(u.local){localAnalyze();return}
-  const lines=u.data.questions.map((q,k)=>`س${k+1}: ${q.text}\nج: ${(u.answers[q.id]||'').trim()||'(لم يُجب)'}`);
+  const lines=u.data.questions.map((q,k)=>`س${k+1}${q.path?' [مسار: '+q.path+']':''}: ${q.text}\nج: ${(u.answers[q.id]||'').trim()||'(لم يُجب)'}`);
   const left=settings.rounds-cur.rounds;
   const tail=(force||left<=0)?'انتهت جولات الأسئلة أو طلب الرائي التعبير الآن. أعطِ التعبير الآن (مرحلة التعبير) بما توفر بلا أي سؤال، واذكر الاحتمال الآخر إن لم يتحدد واحد.'
     :`الجولات المتبقية: ${left}. إن بقي عندك سؤال حاسم فاسأله الآن في جولة جديدة (مرحلة الأسئلة) مبنية على هذه الإجابات. وإن لم يبق عندك أي سؤال واتضح التعبير فأعطه (مرحلة التعبير) بلا أي سؤال فيه.`;
@@ -1368,8 +1379,9 @@ function renderInterp(d){
   if(d.status)h+=`<span class="chip">${esc(d.status)}</span>`;
   h+=`<p style="font-size:18px;font-weight:700;line-height:1.9;margin:10px 0">${esc(final)}</p>`;
   if(why.length)h+=`<h3>لماذا؟</h3><ul style="margin:0;padding-inline-start:20px">${why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`;
-  if(alts&&alts.length)h+=`<h3>احتمال آخر</h3>${alts.map(a=>`<div class="alt" style="padding:10px"><div>${esc(a.meaning)}</div>${a.why?`<div class="muted" style="font-size:13px">${esc(a.why)}</div>`:''}</div>`).join('')}`;
+  if(alts&&alts.length)h+=`<h3>${alts.length>1?'احتمالات أخرى':'احتمال آخر'}</h3>${alts.map(a=>`<div class="alt" style="padding:10px"><div>${esc(a.meaning)}</div>${a.why?`<div class="muted" style="font-size:13px">${esc(a.why)}</div>`:''}</div>`).join('')}`;
   if(d.advice)h+=`<h3>نصيحة</h3><div>${esc(d.advice)}</div>`;
+  if(cur&&cur.src&&cur.mode!=='local'&&cur.mode!=='gemini'){const S=cur.src;h+=`<p class="muted" style="font-size:13px;margin:10px 0 0">المراجع: ${['q','h','s'].map(k=>SRC_NAME[k]+(S[k]?' ✓':' —')).join(' · ')}</p>`}
   if(ONLY_PAID){
     const sy=symbols.filter(s=>s&&s.symbol&&s.meaning);
     if(sy.length)h+=`<h3>دلالات الرموز</h3><ul style="margin:0;padding-inline-start:20px">${sy.map(s=>{let m=String(s.meaning).trim();if(!/^(قد|لعل|ربما|يحتمل)/.test(m))m='قد يشير إلى '+m;return `<li><b>${esc(s.symbol)}</b>: ${esc(m)}</li>`}).join('')}</ul>`;
