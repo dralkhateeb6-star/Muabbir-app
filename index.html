@@ -751,6 +751,12 @@ async function ask(userText){
       obj=parseJSON(text);
     }
     if(obj.phase==='questions'&&(!obj.questions||!obj.questions.length))obj.phase='interpretation';
+    // حارس الرؤيا الطويلة: لا يُقبل تعبير جزء منها فقط
+    if(obj.phase==='interpretation'&&(cur.dream||'').length>500&&!(obj.scenes&&obj.scenes.length>=3)&&!cur.scRetried&&cur.mode!=='local'){
+      cur.scRetried=true;status(workLabel());
+      try{const t4=await aiTurn(cur.messages.concat([{role:'assistant',content:'<json>'+JSON.stringify(obj)+'</json>'},{role:'user',content:'الرؤيا طويلة وعبّرت جزءاً منها فقط. قسّمها إلى كل مشاهدها بالترتيب دون إسقاط مشهد، واملأ الحقل scenes لكل مشهد (العنوان، والنوع، والدلالة)، واجعل final رسالة جامعة تربط المشاهد، ثم أعد الرد كاملاً كائن JSON واحداً داخل <json></json>.'}]),status);
+        const o4=parseJSON(t4);if(o4&&o4.phase==='interpretation'&&o4.final)obj=o4}catch(e){}
+    }
     // حارس المصادر: لا يُقبل التعبير قبل البحث في المصحف والأحاديث والشهاب العابر
     if(obj.phase==='interpretation'&&(cur.mode==='sub'||cur.mode==='paid'||cur.mode==='key')&&!cur.srcRetried){
       const miss=['q','h','s'].filter(k=>!(cur.src||{})[k]);
@@ -1328,6 +1334,8 @@ function renderInterp(d){
   let h=`<div class="card interp"><h2>التعبير</h2>`;
   if(d.status)h+=`<span class="chip">${esc(d.status)}</span>`;
   h+=`<p style="font-size:18px;font-weight:700;line-height:1.9;margin:10px 0">${esc(final)}</p>`;
+  const scenes=(d.scenes||[]).filter(x=>x&&(x.title||x.meaning));
+  if(scenes.length)h+=`<h3>تعبير المشاهد</h3><ol style="margin:0;padding-inline-start:22px;line-height:1.9">${scenes.map(x=>`<li><b>${esc(x.title||'')}</b>${x.kind&&!/^رؤيا$/.test(x.kind)?` <span class="chip">${esc(x.kind)}</span>`:''}${x.meaning?': '+esc(x.meaning):''}</li>`).join('')}</ol>`;
   if(why.length)h+=`<h3>لماذا؟</h3><ul style="margin:0;padding-inline-start:20px">${why.map(w=>`<li>${esc(w)}</li>`).join('')}</ul>`;
   if(alts&&alts.length)h+=`<h3>${alts.length>1?'احتمالات أخرى':'احتمال آخر'}</h3>${alts.map(a=>`<div class="alt" style="padding:10px"><div>${esc(a.meaning)}</div>${a.why?`<div class="muted" style="font-size:13px">${esc(a.why)}</div>`:''}</div>`).join('')}`;
   if(d.advice)h+=`<h3>نصيحة</h3><div>${esc(d.advice)}</div>`;
@@ -1359,6 +1367,7 @@ function copyText(t,btnId){
 function copyInterp(){
   const last=[...cur.ui].reverse().find(u=>u.type==='interp');if(!last)return;const d=last.data;
   let x=`الرؤيا: ${cur.dream}\n\nالتعبير: ${d.final||d.summary||''}\n`;
+  if((d.scenes||[]).length)x+='\nتعبير المشاهد:\n'+d.scenes.map((c,i)=>(i+1)+'. '+(c.title||'')+(c.meaning?': '+c.meaning:'')).join('\n')+'\n';
   if((d.why||[]).length)x+='\nلماذا:\n'+d.why.map(w=>'- '+w).join('\n')+'\n';
   (d.alternatives||[]).forEach(a=>x+=`\nاحتمال آخر: ${a.meaning}${a.why?' ('+a.why+')':''}`);
   if(d.advice)x+=`\n\nنصيحة: ${d.advice}`;
