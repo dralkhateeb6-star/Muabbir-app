@@ -1121,6 +1121,7 @@ function renderQuestions(u,i){
   const d=u.data;
   let h=`<div class="card ${u.done?'answered':''}"><h2>${u.done?'أسئلة':'أسئلة — أجب لتتضح الرؤيا'}</h2>`;
   if(d.intro&&!u.done)h+=`<p class="muted" style="margin-top:0">${esc(d.intro)}</p>`;
+  if(!u.done&&!u.local)h+=`<p class="note" style="margin:0 0 10px">حاول تقديم إجابات دقيقة ليكون التعبير دقيقاً بإذن الله.</p>`;
   d.questions.forEach(q=>{
     h+=`<div class="q">${q.about?`<span class="chip">${esc(q.about)}</span>`:''}<div class="qt">${esc(q.text)}</div>`;
     if(u.done)h+=`<div class="qa">${esc(u.answers[q.id]||'(لم يُجب)')}</div>`;
