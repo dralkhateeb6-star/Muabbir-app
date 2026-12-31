@@ -136,7 +136,8 @@ a{color:var(--teal)}
   document.head.appendChild(st);
   var head='<div class="cr" role="img" aria-label="هلال"></div><h1 class="t">مُعبِّر</h1><p class="tg">تعبير الرؤى بمنهج المثل المضروب</p>';
   var sp=document.createElement('div'); sp.id='muSplash'; sp.className='muI';
-  sp.innerHTML=head+'<p class="sb">نافذتك لفهم وتفسير رؤاك وأحلامك</p><div class="or"></div><div class="ft">تطبيق مُعبِّر • تفسير الرؤى والأحلام</div>';
+  sp.setAttribute('role','img'); sp.setAttribute('aria-label','مُعبِّر: تعبير الرؤى بمنهج المثل المضروب');
+  sp.style.background='#10163a url(img/splash-full.jpg) center/cover no-repeat';
   document.body.appendChild(sp);
   function hide(el){ el.classList.add('off'); setTimeout(function(){ el.classList.add('gone'); },520); }
   setTimeout(function(){ hide(sp); },1800);
