@@ -5,6 +5,8 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0f1226">
 <title>معبّر — تعبير الرؤى</title>
+<meta name="description" content="اكتب رؤياك، يسألك التطبيق عن تفاصيلها وحالك، ثم يعطيك تعبيراً محتملاً مع سببه.">
+<meta property="og:title" content="معبّر — تعبير الرؤى"><meta property="og:description" content="يسألك أولاً، ثم يعبّر ويشرح لماذا. التعبير ظن، وليس فتوى ولا تشخيصاً.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Tajawal:wght@400;500;700;800&display=swap" rel="stylesheet">
@@ -113,6 +115,11 @@ footer{color:var(--muted);font-size:12px;text-align:center;margin-top:30px}
 .vs small{font-family:Tajawal;color:var(--muted);font-size:12px}
 a{color:var(--teal)}
 .code{font-family:monospace;font-size:20px;letter-spacing:2px;color:var(--gold);background:#0f1330;border:1px dashed var(--gold2);border-radius:10px;padding:8px 12px;display:inline-block}
+.ex{border:1px solid var(--gold2);background:#e5c07b0d}
+.ex summary{cursor:pointer;font-weight:800;color:var(--gold)}
+.lnk{background:none;border:0;padding:2px 4px;color:var(--teal);font:inherit;text-decoration:underline;cursor:pointer}
+.priv{font-size:13px;margin:12px 0 0}
+.pol{line-height:1.9}.pol h3{margin:14px 0 2px}.pol p,.pol ul{margin:4px 0}.pol ul{padding-inline-start:20px}
 </style>
 </head>
 <body>
@@ -129,6 +136,14 @@ a{color:var(--teal)}
 
   <section id="tab-new">
     <div id="banner"></div>
+    <details class="card ex" id="exBox"><summary>شاهد مثالاً كاملاً قبل أن تشتري</summary>
+      <p class="muted" style="font-size:13px">مثال توضيحي مؤلَّف لبيان الطريقة، وليس رؤيا مستخدم حقيقي.</p>
+      <h3>الرؤيا</h3><p style="margin:0">رأيت أنني أصعد درجاً طويلاً وفي يدي مفتاح، ثم وقفت أمام باب مغلق ولم أفتحه.</p>
+      <h3>يسألك التطبيق أولاً</h3>
+      <ul style="margin:0;padding-inline-start:20px"><li>هل عرفت الباب؟ <b>لا</b></li><li>هل تسعى إلى أمر على مراحل، كدراسة أو وظيفة؟ <b>نعم، أنتظر نتيجة مقابلة</b></li><li>هل حاولت فتح الباب أم توقفت؟ <b>توقفت متردداً</b></li></ul>
+      <h3>التعبير المحتمل</h3><p style="margin:0;font-weight:700">لعلها تشير إلى أمر تسعى إليه خطوة بعد خطوة، وسببه في يدك، ولم يبقَ إلا أن تُقدم عليه.</p>
+      <h3>لماذا؟</h3><ul style="margin:0;padding-inline-start:20px"><li>صعود الدرج سعي على مراحل، ويوافق ما ذكرته عن المقابلة.</li><li>المفتاح سبب يُتوصل به إلى المطلوب، وهو في يدك لا في يد غيرك.</li><li>الوقوف دون فتح الباب يوافق التردد الذي وصفته.</li></ul>
+      <h3>احتمال آخر</h3><p style="margin:0">أن تكون حديث نفس، لانشغالك بالمقابلة في يقظتك.</p></details>
     <div id="intake" class="card">
       <div class="row" style="justify-content:space-between;align-items:center;margin-bottom:6px">
         <label style="display:flex;align-items:center;gap:8px;margin:0;color:var(--text)"><input type="checkbox" id="f_private" style="width:auto;transform:scale(1.2)"> لا تحفظ هذه الرؤيا في السجل</label>
@@ -136,7 +151,7 @@ a{color:var(--teal)}
       </div>
       <div id="wipeMsg"></div>
       <h2>بيانات الرائي</h2>
-      <p class="muted" style="margin:0">كلما كانت البيانات أدق كان التعبير أقرب.</p>
+      <p class="muted" style="margin:0">كل هذه الخانات اختيارية. اكتب ما يريحك، وكلما زادت الدقة كان التعبير أقرب.</p>
       <div class="grid">
         <div><label>الاسم (اختياري)</label><input id="f_name" placeholder="الاسم أو الكنية"></div>
         <div><label>الجنس</label><select id="f_gender"><option value="">—</option><option>ذكر</option><option>أنثى</option></select></div>
@@ -162,6 +177,7 @@ a{color:var(--teal)}
       <h2 style="margin-top:20px">طريقة التحليل</h2>
       <div class="modes" id="modes"></div>
       <div id="balBox"></div>
+      <p class="muted priv">🔒 يُرسل نص رؤياك والبيانات التي كتبتها إلى خادم التطبيق وإلى خدمة ذكاء اصطناعي خارجية (Claude من Anthropic) لتحليلها. لا تكتب أسماء كاملة أو أرقام هوية. <button type="button" class="lnk" data-pol="privacy">سياسة الخصوصية</button></p>
       <div id="startErr"></div>
       <button class="btn" id="startBtn">ابدأ التحليل</button>
     </div>
@@ -181,10 +197,10 @@ a{color:var(--teal)}
     </div>
     <div class="card">
       <h2>إعدادات</h2>
-      <div class="switch"><span>إظهار التحليل الداخلي (وضع المعبّر)</span><input type="checkbox" id="s_debug"></div>
+      <div class="switch devonly"><span>إظهار التحليل الداخلي (وضع المعبّر)</span><input type="checkbox" id="s_debug"></div>
       <label>أقصى عدد لجولات الأسئلة (الذكاء الاصطناعي)</label>
       <select id="s_rounds"><option>4</option><option selected>6</option><option>8</option></select>
-      <details><summary>متقدم: مفتاح Anthropic خاص (للمطوّر)</summary>
+      <details class="devonly"><summary>متقدم: مفتاح Anthropic خاص (للمطوّر)</summary>
         <label>مفتاح Anthropic API</label><input id="s_key" type="password" placeholder="sk-ant-..." autocomplete="off">
         <label>النموذج</label>
         <select id="s_model"><option value="claude-sonnet-5-5">Claude Sonnet 5.5</option><option value="claude-opus-5-5">Claude Opus 5.5</option><option value="claude-haiku-5-5">Claude Haiku 5.5</option></select>
@@ -199,13 +215,13 @@ a{color:var(--teal)}
       <h2>عن التطبيق</h2>
       <p class="muted">المنهج: الفرز، ثم الرمز الرئيسي، ثم المثل المضروب في القرآن، ثم المفاتيح وسياق السورة، ثم مطابقة الرموز لحال الرائي، ثم الأسئلة، ثم الأعداد والوقت، ثم شرط التماسك. ومعه قاموس الأعداد وأصول «البدر المنير» للشهاب العابر. نص القرآن برسم مصحف المدينة (مجمع الملك فهد)، والتفسير من التفسير الميسر.</p>
       <p class="muted" id="qStatus"></p>
-      <label>ملف نص القرآن (اختياري)</label>
+      <div class="devonly"><label>ملف نص القرآن (اختياري)</label>
       <input type="file" id="qFile" accept=".txt,.json">
-      <p class="muted">إذا لم يُحمَّل المصحف تلقائياً، ارفع ملف «quran-uthmani.txt» من tanzil.net (صيغة: رقم السورة|رقم الآية|النص) فيُحفظ في هذا الجهاز.</p>
+      <p class="muted">إذا لم يُحمَّل المصحف تلقائياً، ارفع ملف «quran-uthmani.txt» من tanzil.net (صيغة: رقم السورة|رقم الآية|النص) فيُحفظ في هذا الجهاز.</p></div>
       <button class="btn ghost small" id="clearAll">مسح كل السجل والبيانات</button>
     </div>
   </section>
-  <footer>التعبير ظن، وليس فتوى ولا تشخيصاً طبياً.</footer>
+  <footer>التعبير ظن، وليس فتوى ولا تشخيصاً طبياً.<br><button type="button" class="lnk" data-pol="privacy">الخصوصية</button> · <button type="button" class="lnk" data-pol="terms">الشروط والاسترداد</button> · <button type="button" class="lnk" data-pol="contact">تواصل معنا</button></footer>
 </div>
 <div id="modalRoot"></div>
 
@@ -217,6 +233,8 @@ a{color:var(--teal)}
 // ===================== إعداد المالك =====================
 // بعد نشر الـ Worker ضع رابطه هنا، مثل: 'https://muabbir.username.workers.dev'
 const WORKER_URL='https://muabbir-pay.dralkhateeb6.workers.dev';
+// بريد التواصل الظاهر للمستخدمين. اتركه فارغاً ليظهر خيار الرد على رسالة الشراء فقط.
+const CONTACT_EMAIL='';
 const ONLY_CLAUDE=false;
 const ONLY_PAID=true;
 const APP_LINK=(location.protocol==='https:'&&!/claude|anthropic|claudeusercontent/.test(location.host))?(location.host+location.pathname).replace(/\/index\.html$/,'/').replace(/\/$/,''):'dralkhateeb6-star.github.io/Muabbir-app';
@@ -485,7 +503,7 @@ const INSTRUCTIONS="";
 // ===================== modes =====================
 function modes(){
   const m=[{id:'local',t:'تحليل مباشر',d:'من المنهج وقاموس الأعداد والمصحف والتفسير. يسألك ثم يعرض الرموز والآيات والمفاتيح، والتعبير النهائي لك.',p:'مجاني'}];
-  if(!WORKER_URL||!CONFIG||CONFIG.paid)m.push({id:'paid',t:'تعبير بالذكاء الاصطناعي',d:'Claude يحلل بالمنهج، ويبحث في المصحف والإنترنت، ويسألك ثم يعطيك التعبير مع الشرح.',p:CONFIG&&CONFIG.gumroad_price?(CONFIG.gumroad_price+' لمنامين'):(CONFIG&&CONFIG.packages?('من '+(CONFIG.packages[0].amount/100)+' ر.س'):'برسوم')});
+  if(!WORKER_URL||!CONFIG||CONFIG.paid)m.push({id:'paid',t:'تعبير بالذكاء الاصطناعي',d:'Claude يحلل بالمنهج، ويبحث في المصحف والإنترنت، ويسألك ثم يعطيك التعبير مع الشرح.',p:CONFIG&&(CONFIG.plans||[]).some(p=>!p.addon&&p.price)?('من '+CONFIG.plans.filter(p=>!p.addon&&p.price).sort((a,b)=>a.credits-b.credits||(a.reviews||0)-(b.reviews||0))[0].price):CONFIG&&CONFIG.gumroad_price?(CONFIG.gumroad_price+' لمنامين'):(CONFIG&&CONFIG.packages?('من '+(CONFIG.packages[0].amount/100)+' ر.س'):'برسوم')});
   if(ONLY_PAID)return m.filter(x=>x.id==='paid');
   {const R={checking:'جارٍ التحقق من الاتصال بـ Claude…',outside:'يعمل فقط عند فتح رابط الصفحة داخل claude.ai (وليس من ملف أو موقع آخر).',unavailable:'سجّل الدخول إلى حسابك في Claude ثم أعد فتح الرابط. إذا كنت مسجلاً فهذه الميزة غير متاحة لحسابك في هذا العرض.'};
   m.unshift({id:'sub',t:'Claude مباشرة (تجربة مجانية)',d:SAMPLE?'Claude يحلل بالمنهج ويبحث في المصحف ويسألك حتى يصل إلى التعبير. مجاني ضمن حسابك في Claude.':R[SUBSTATE]||R.unavailable,p:SAMPLE?'مجاني':'غير متاح الآن',off:!SAMPLE});}
@@ -514,6 +532,30 @@ function renderModes(){
   const bb=$('#buyBtn');if(bb)bb.onclick=openBuy;
   if(settings.mode==='paid'&&settings.code&&WORKER_URL)refreshBalance();
   $('#startBtn').textContent=settings.mode==='local'?'ابدأ التحليل المباشر':'ابدأ التحليل';
+}
+
+// ===================== السياسات والسلامة =====================
+const DEV=/^#(dev|admin)$/.test(location.hash)||!!settings.key||!!settings.gkey||!!LS.get('muabbir_admin','');
+if(!DEV)document.querySelectorAll('.devonly').forEach(e=>e.classList.add('hidden'));
+const contactLine=()=>(CONTACT_EMAIL?`راسلنا على <a href="mailto:${esc(CONTACT_EMAIL)}">${esc(CONTACT_EMAIL)}</a>، أو `:'')+'إن اشتريت رصيداً، فردّ على رسالة الشراء التي وصلتك من Gumroad.';
+const POL={
+privacy:()=>`<h2>سياسة الخصوصية</h2><h3>ما الذي نجمعه؟</h3><p>نص الرؤيا، والبيانات التي تختار كتابتها، وإجاباتك عن الأسئلة. كل البيانات الشخصية اختيارية.</p>
+<h3>أين تذهب؟</h3><ul><li><b>جهازك:</b> يُحفظ السجل في متصفحك، إلا إذا اخترت «لا تحفظ هذه الرؤيا».</li><li><b>خادم التطبيق وخدمة Claude من Anthropic:</b> يُرسل إليهما النص لتحليله. وقد يبحث التطبيق في الإنترنت عن رموز وردت في الرؤيا.</li><li><b>«هل تحقق؟»:</b> إذا أرسلت هذا الرد، تُحفظ الرؤيا والإجابات والتعبير على الخادم ويطّلع عليها صاحب التطبيق.</li><li><b>مراجعة معبّر بشري:</b> إذا طلبتها، تُحفظ رؤياك وبياناتك على الخادم ويقرؤها المعبّر وصاحب التطبيق.</li><li><b>الكتابة بالصوت:</b> يحوّل متصفحك الصوت إلى نص، وقد يستعمل خدمة الشركة المطوّرة للمتصفح.</li><li><b>الدفع:</b> يتم في Gumroad، ولا يصلنا رقم بطاقتك.</li></ul>
+<h3>الحذف</h3><p>«مسح السجل» يحذف ما في هذا الجهاز فقط. لحذف ما أرسلته إلى الخادم (رد «هل تحقق؟» أو طلب مراجعة)، تواصل معنا واذكر كود رصيدك. ${contactLine()}</p>
+<p>لا نبيع بياناتك ولا نستعملها في الإعلانات.</p>`,
+terms:()=>`<h2>الشروط والاسترداد</h2><h3>طبيعة الخدمة</h3><p>يُعدّ التعبير ذكاءٌ اصطناعي بمنهج محدد، وهو ظن يخطئ ويصيب. ليس فتوى ولا علماً بالغيب، ولا تشخيصاً طبياً أو نفسياً. لا تبنِ عليه قراراً في الصحة أو المال أو الزواج أو الطلاق، ولا تتهم به أحداً.</p>
+<h3>الرصيد</h3><p>كل رصيد لرؤيا واحدة: أسئلة ثم تعبير. يُخصم عند بدء التحليل. احفظ كودك، فمن يملكه يستطيع استعمال رصيدك.</p>
+<h3>الاسترداد</h3><ul><li>إذا منع خطأ تقني وصول التعبير، نعيد الرصيد أو المبلغ.</li><li>الباقة التي لم يُستعمل منها شيء يُرد مبلغها خلال 14 يوماً من الشراء.</li><li>التعبير الذي وصل كاملاً لا يُسترد مبلغه لأن معناه لم يعجبك أو لم يتحقق.</li></ul><p>${contactLine()}</p>`,
+contact:()=>`<h2>تواصل معنا</h2><p>${contactLine()}</p><p class="muted">اذكر كود الرصيد ووصفاً قصيراً للمشكلة، ولا ترسل رقم بطاقتك.</p>`};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-pol]');if(!b)return;e.preventDefault();const old=document.getElementById('polBox');if(old)old.remove();
+  const d=document.createElement('div');d.id='polBox';d.className='modal';d.style.zIndex=60;d.innerHTML=`<div class="card pol">${POL[b.dataset.pol]()}<button class="btn ghost" id="polX">إغلاق</button></div>`;document.body.appendChild(d);d.querySelector('#polX').onclick=()=>d.remove()});
+// من يكتب عن رغبة في إيذاء نفسه يرى رسالة دعم قبل أي تحليل أو خصم
+const RISK=/انتحار|[اأ]نتحر|بنتحر|هنتحر|(اقتل|أقتل|بقتل|اذبح|أذبح|[أا]ؤ?ذي)\s*(نفسي|روحي)|(إيذاء|ايذاء|اذية|أذية)\s*نفسي|([أا]نهي|انهاء|إنهاء)\s*حياتي|[أا]تمنى\s*(الموت|أن أموت|ان اموت|اموت|أموت)|(ما|لا|مش|مو)\s*([أا]ريد|ابغى|أبغى|عايز|عاوز|ابي|أبي|بدي)\s*(أن |ان )?([أا]عيش|الحياة)/;
+let riskOK='';
+function riskStop(txt,go){
+  if(!RISK.test(txt)||riskOK===txt)return false;
+  showModal(`<h2>قبل أن نكمل</h2><p>قرأت في كلامك ما يقلقني عليك. هل تراودك هذه الأفكار في يقظتك الآن؟</p><p>إن كان نعم، فأنت أهم من أي تعبير. لا تبقَ وحدك: كلّم شخصاً تثق به الآن.</p><ul><li>في السعودية: <a href="tel:937">937</a> (وزارة الصحة، على مدار الساعة)</li><li>للاستشارات النفسية في السعودية: <a href="tel:920033360">920033360</a></li><li>في بلد آخر، أو إن كنت في خطر الآن: اتصل برقم الطوارئ في بلدك.</li></ul><button class="btn" data-close>سأتواصل مع أحد الآن</button><button class="btn ghost" id="riskGo">هذا جزء من المنام فقط، أكمل</button>`);
+  $('#riskGo').onclick=()=>{riskOK=txt;$('#modalRoot').innerHTML='';go()};return true;
 }
 
 // ===================== worker / payments =====================
@@ -569,6 +611,7 @@ async function openBuy(){
         <li>بعد الدفع يظهر لك <b>مفتاح الشراء</b> (License key)، ويصلك على بريدك أيضاً.</li>
         <li>ارجع هنا والصق المفتاح، ثم اضغط «تفعيل». يُضاف إلى كودك الحالي إن كان لديك كود.</li>
       </ol>
+      <p class="muted" style="font-size:13px">الدفع عبر Gumroad، ولا يرى التطبيق رقم بطاقتك. <button type="button" class="lnk" data-pol="terms">الشروط والاسترداد</button></p>
       <label>مفتاح الشراء</label><input id="gumKey" placeholder="XXXXXXXX-XXXXXXXX-XXXXXXXX-XXXXXXXX" autocomplete="off">
       <div id="gumMsg"></div>
       <button class="btn" id="gumBtn">تفعيل</button>
@@ -1037,6 +1080,7 @@ async function start(){
   const g=id=>$('#'+id).value.trim();
   const dream=g('f_dream');const err=$('#startErr');err.innerHTML='';
   if(dream.length<10){err.innerHTML='<div class="err">اكتب نص الرؤيا كاملاً أولاً.</div>';$('#f_dream').focus();return}
+  if(riskStop([dream,g('f_health'),g('f_concern'),g('f_extra')].join(' \n '),start))return;
   const mode=settings.mode;
   if(mode==='paid'){
     if(!WORKER_URL){err.innerHTML='<div class="err">خدمة الدفع غير مفعّلة بعد. استعمل التحليل المباشر.</div>';return}
@@ -1049,7 +1093,7 @@ async function start(){
   cur={id:Date.now().toString(36)+Math.random().toString(36).slice(2,6),created:new Date().toISOString(),mode,profile:p,dream,extra:g('f_extra'),messages:[],ui:[],rounds:0,status:'asking',private:$('#f_private').checked};
   if(mode==='paid'&&(settings.reviews||0)>0){const c=$('#f_rv');if(c&&c.checked){const w=$('#f_rvWho');cur.wantReview={reviewer:w?w.value:(settings.rvWho||'')}}}
   if(!cur.private)sessions.unshift(cur);save();
-  $('#intake').classList.add('hidden');$('#session').classList.remove('hidden');
+  $('#exBox').classList.add('hidden');$('#intake').classList.add('hidden');$('#session').classList.remove('hidden');
   if(mode==='local')localStart();
   else if(mode==='gemini'){cur.busy=true;cur.statusText='يحلل رؤياك…';renderSession();await quranLoad();cur.busy=false;ask(firstPrompt()+quranBrief())}
   else ask(firstPrompt());
@@ -1375,7 +1419,7 @@ function copyInterp(){
   if(ONLY_PAID){const sy=((d.details||{}).symbols||d.symbols||[]).filter(s=>s&&s.symbol&&s.meaning);if(sy.length)x+='\n\nدلالات الرموز:\n'+sy.map(s=>'- '+s.symbol+': '+s.meaning).join('\n');const vf=(d.details||{}).verify||d.verify;if(vf)x+='\n\nما يؤكد التعبير: '+vf}
   copyText(x+'\n\n— معبّر','copyBtn');
 }
-function newDream(){cur=null;$('#session').classList.add('hidden');$('#session').innerHTML='';$('#intake').classList.remove('hidden');$('#f_dream').value='';$('#f_extra').value='';renderModes();window.scrollTo({top:0,behavior:'smooth'})}
+function newDream(){cur=null;$('#session').classList.add('hidden');$('#session').innerHTML='';$('#intake').classList.remove('hidden');$('#exBox').classList.remove('hidden');$('#f_dream').value='';$('#f_extra').value='';renderModes();window.scrollTo({top:0,behavior:'smooth'})}
 function save(){
   if(cur&&!cur.deleted&&!cur.private){sessions=sessions.map(s=>s.id===cur.id?cur:s);if(!sessions.find(s=>s.id===cur.id))sessions.unshift(cur);LS.set('muabbir_profile',cur.profile)}
   sessions=sessions.slice(0,60);
@@ -1387,7 +1431,7 @@ function renderHist(){
   el.innerHTML=sessions.map((s,i)=>`<div class="hist-item" data-i="${i}"><div class="d">${esc(s.dream)}</div><div class="muted">${new Date(s.created).toLocaleDateString('ar-SA-u-ca-gregory')} · ${s.mode==='local'?'مباشر':'ذكاء اصطناعي'}</div><button class="opt" data-del="${i}" title="حذف" style="padding:2px 10px">✕</button></div>`).join('')+'<button class="btn ghost small" id="wipeHist">مسح كل السجل</button>';
   el.querySelectorAll('[data-del]').forEach(b=>b.onclick=ev=>{ev.stopPropagation();const s=sessions[+b.dataset.del];deleteSession(s.id);renderHist()});
   $('#wipeHist').onclick=e=>confirmThen(e.currentTarget,()=>{wipeAll();renderHist()});
-  el.querySelectorAll('.hist-item').forEach(it=>it.onclick=ev=>{if(ev.target.closest('[data-del]'))return;cur=sessions[+it.dataset.i];cur.busy=false;goTab('new');$('#intake').classList.add('hidden');$('#session').classList.remove('hidden');renderSession()});
+  el.querySelectorAll('.hist-item').forEach(it=>it.onclick=ev=>{if(ev.target.closest('[data-del]'))return;cur=sessions[+it.dataset.i];cur.busy=false;goTab('new');$('#exBox').classList.add('hidden');$('#intake').classList.add('hidden');$('#session').classList.remove('hidden');renderSession()});
 }
 function deleteSession(id){
   const s=sessions.find(x=>x.id===id);if(s)s.deleted=true;
